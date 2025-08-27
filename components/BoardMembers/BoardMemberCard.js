@@ -15,7 +15,7 @@ const Card = ({ imageSrc, title, subtext, onClick }) => {
           height={200}
         />
         <h2 className='text-nowrap'>{title}</h2>
-        <p>{subtext}</p>
+        <p className=''>{subtext}</p>
       </div>
     </div>
   );

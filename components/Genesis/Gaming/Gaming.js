@@ -36,7 +36,7 @@ export default function Gaming() {
                 containerStyle={{ height: "100%" }} // Preserve height
               >
                 {/* Front of the card */}
-                <div className="bg-background rounded-lg text-black overflow-hidden shadow-lg transition-all hover:shadow-xl relative cursor-pointer" style={{ height: "100%", width: "100%" }}>
+                <div className="bg-background rounded-lg text-black overflow-hidden shadow-lg transition-all hover:shadow-xl relative grayscale" style={{ height: "100%", width: "100%" }}>
                   {/* Image container */}
                   <div className="relative w-full h-full" style={{ aspectRatio: "3/4" }}>
                     <Image
@@ -57,14 +57,14 @@ export default function Gaming() {
                       <div className="flex gap-2 justify-end mt-2">
                         <Button
                           variant="outline"
-                          className="text-sm px-3 py-2"
-                          onClick={() => handleFlip(index)} // Flip only when this button is clicked
+                          className="text-sm px-4 py-5"
+                          disabled
                         >
                           {workshop.detailsText}
                         </Button>
                         <Button
-                          className="text-sm px-3 py-2"
-                          title="Registrations Closed"
+                          className="text-sm px-4 py-5"
+                          disabled
                         >
                           {workshop.registerText}
                         </Button>
@@ -90,10 +90,7 @@ export default function Gaming() {
                     <p className="text-xs md:text-sm">{workshop.backDetails}</p>
 
                     {/* Venue with MapPin icon */}
-                    <p className="flex items-center">
-                      <MapPin className="w-4 h-4 mr-2" /> {/* MapPin icon */}
-                      <strong>Venue: &nbsp;</strong> {workshop.venue}
-                    </p>
+                    
 
                     {/* Timings with Clock4 icon */}
                     <p className="flex items-center">
@@ -141,7 +138,7 @@ export default function Gaming() {
                   containerStyle={{ height: "100%" }} // Preserve height
                 >
                   {/* Front of the card */}
-                  <div className="bg-background rounded-lg text-black overflow-hidden shadow-lg transition-all hover:shadow-xl relative cursor-pointer" style={{ height: "100%", width: "100%" }}>
+                  <div className="bg-background rounded-lg text-black overflow-hidden shadow-lg transition-all hover:shadow-xl relative grayscale" style={{ height: "100%", width: "100%" }}>
                     {/* Image container */}
                     <div className="relative w-full h-full" style={{ aspectRatio: "3/4" }}>
                       <Image
@@ -163,13 +160,13 @@ export default function Gaming() {
                           <Button
                             variant="outline"
                             className="text-sm px-4 py-5"
-                            onClick={() => handleFlip(index + 3)} // Flip only when this button is clicked
+                            disabled
                           >
                             {workshop.detailsText}
                           </Button>
                           <Button
                             className="text-sm px-4 py-5"
-                            title="Registrations Closed"
+                            disabled
                           >
                             {workshop.registerText}
                           </Button>
@@ -193,11 +190,7 @@ export default function Gaming() {
                       <p>{workshop.backDetails}</p> {/* Show back details */}
 
                       {/* Venue with MapPin icon */}
-                      <p className="flex items-center">
-                        <MapPin className="w-4 h-4 mr-2" /> {/* MapPin icon */}
-                        <strong>Venue:</strong> {workshop.venue}
-                      </p>
-
+                     
                       {/* Timings with Clock4 icon */}
                       <p className="flex items-center">
                         <Clock4 className="w-4 h-4 mr-2" /> {/* Clock4 icon */}

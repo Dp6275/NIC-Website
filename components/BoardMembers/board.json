@@ -1,82 +1,92 @@
 [
     {
-      "name": "Akshaya J",
-      "designation": "President",
-      "imageUrl": "/akshaya.jpeg"
-    },
-    {
-      "name": "Vishal Umasankar",
-      "designation": "Vice-President",
-      "imageUrl": "/vishal.jpg"
-    },
-    {
-      "name": "Sanjanaa R",
-      "designation": "Secretary & Head of Working Committee",
-      "imageUrl": "/sanjanaa.jpg"
-    },
-    {
-      "name": "Krithick S",
-      "designation": "Treasurer",
-      "imageUrl": "/krithick.jpg"
-    },
-    {
-      "name": "Vaishnavendra K R",
-      "designation": "Technical Head",
-      "imageUrl": "/Vaishnavendra2.jpg"
-    },
-    {
-      "name": "Hasvanth S",
-      "designation": "Head of Design",
-      "imageUrl": "/Hasvanth.jpg"
-    },
-    {
-      "name": "Jai shree V",
-      "designation": "Head of Outreach & Content",
-      "imageUrl": "/Jaishree.jpg"
-    },
-    {
-      "name": "Abinandhan S",
-      "designation": "Head of Logistics",
-      "imageUrl": "/abhi.jpg"
-    },
-    {
       "name": "Ramprakash R",
-      "designation": "Joint Secretary",
+      "designation": "President",
       "imageUrl": "/ramprakash.jpg"
     },
     {
+      "name": "Kanishkaa C",
+      "designation": "Vice-President",
+      "imageUrl": "/Kanishkaa2.jpg"
+    },
+    {
       "name": "Sheerin S",
-      "designation": "Joint Head of Working Committee",
+      "designation": "Secretary",
       "imageUrl": "/sheerin.jpg"
     },
     {
       "name": "Kalaimani P",
-      "designation": "Joint Treasurer",
+      "designation": "Treasurer",
       "imageUrl": "/Kalai.jpg"
     },
     {
       "name": "Sri varshini B S",
-      "designation": "Joint Technical Head",
-      "imageUrl": "/SriVarshini.jpg"
+      "designation": "Technical Head",
+      "imageUrl": "/SriVarshini-2.jpg"
     },
     {
-      "name": "Prabhakaran S",
-      "designation": "Joint Head of Design",
-      "imageUrl": "/prabha2.jpg"
+      "name": "Ratheesh Bharathi",
+      "designation": "Head of Design",
+      "imageUrl": "/ratheesh.JPG"
     },
     {
-      "name": "Kanishkaa C",
-      "designation": "Joint Head of Content",
-      "imageUrl": "/Kanishkaa2.jpg"
+      "name": "Anshula S",
+      "designation": "Head Of Content",
+      "imageUrl": "/anshula.jpg"
     },
     {
-      "name": "Reshmi R",
-      "designation": "Joint Head of Outreach",
-      "imageUrl": "/reshmi.jpg"
+      "name": "Dhivyalakshmi",
+      "designation": "Head of Outreach",
+      "imageUrl": "/dhivya.PNG"
     },
     {
       "name": "Sabareeswar B",
-      "designation": "Joint Head of Logistics",
+      "designation": "Head of Logistics",
       "imageUrl": "/sabareeswar2.jpg"
+    },
+    {
+      "name": "Athithya S A",
+      "designation": "Joint Secretary",
+      "imageUrl": "/aathi.jpg"
+    },
+    {
+      "name": "Princeton Vishal",
+      "designation": "Joint Head of Social Media",
+      "imageUrl": "/prince.jpg"
+    },
+    {
+      "name": "G Mohammed Azam",
+      "designation": "Joint Treasurer",
+      "imageUrl": "/azam.jpg"
+    },
+    {
+      "name": "Haryshwa Ganesh",
+      "designation": "Joint Technical Head",
+      "imageUrl": "/haryshwa.jpg"
+    },
+    {
+      "name": "S Sri Varsha",
+      "designation": "Joint Head of Design",
+      "imageUrl": "/varsha.jpg"
+    },
+    {
+      "name": "TP Krishith",
+      "designation": "Joint Head of Operations",
+      "imageUrl": "/krishith.jpg"
+    },
+    {
+      "name": "Chandrika Banerjee",
+      "designation": "Joint Head of Content",
+      "imageUrl": "/chandrika.jpg"
+    },
+    {
+      "name": "Neethu Jimmy Joy",
+      "designation": "Joint Head of Outreach",
+      "imageUrl": "/neethu.jpg"
+    },
+    {
+      "name": "Jayachandran R",
+      "designation": "Joint Head of Logistics",
+      "imageUrl": "/jai.jpg"
     }
 ]

@@ -5,7 +5,7 @@
     "image": "/events/3.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall A",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSe5e-SZH2UOR26W2cru0GxOnIJjZHn8A-BJTndi0h0BbsWW1w/viewform?usp=sf_link",
     "timings": "10:00 AM - 12:00 PM",
     "facultyCoordinators": "Dr. Neelam Sanjeev Kumar",
     "studentCoordinators": [
@@ -26,7 +26,7 @@
     "image": "/events/10.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall B",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSdpZoTnjJ_rtZljRfp82-oO2J5faI9wL-9bnWCkiOCEdSF57A/viewform?usp=sf_link",
     "timings": "1:00 PM - 3:00 PM",
     "facultyCoordinators": "Dr.Dhiyanesh",
     "studentCoordinators": [
@@ -47,9 +47,9 @@
     "image": "/events/13.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall C",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSc4_cJi28NchVFAxij05W-Sg__ENQZqBjXOG76z-CTui8g8nw/viewform?usp=sf_link",
     "timings": "3:30 PM - 5:30 PM",
-    "facultyCoordinators": "Prof. Anil Kapoor",
+    "facultyCoordinators": "Mr. M. Rajavel",
     "studentCoordinators": [
       {
         "name": "Kanishkar.K",

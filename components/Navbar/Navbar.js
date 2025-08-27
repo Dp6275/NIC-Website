@@ -49,7 +49,7 @@ const Navbar = ({ isMainPage }) => {
   const NavItem = ({ href, to, children }) => {
     const hoverClass = isScrolled ? 'hover-black' : 'hover-white';
 
-    if (href === '/genesis') {
+    if (href === '/events') {
       return (
         <Link href={href} className={`nav-link ${hoverClass}`} onClick={() => setIsOpen(false)}>
           {children}
@@ -102,7 +102,7 @@ const Navbar = ({ isMainPage }) => {
             <div className="flex items-center space-x-2 akira-expanded text-sm">
               <NavItem href="/" to="home">HOME</NavItem>
               <NavItem href="/" to="about">ABOUT</NavItem>
-              <NavItem href="/genesis">GENESIS</NavItem>
+              <NavItem href="/events">EVENTS</NavItem>
               <NavItem href="/" to="team">THE CREW</NavItem>
               <NavItem href="/" to="gallery">GALLERY</NavItem>
             </div>
@@ -160,7 +160,7 @@ const Navbar = ({ isMainPage }) => {
         <div className="flex flex-col items-center p-4 space-y-4 text-white">
           <NavItem href="/" to="home">HOME</NavItem>
           <NavItem href="/" to="about">ABOUT</NavItem>
-          <NavItem href="/genesis">GENESIS</NavItem>
+          <NavItem href="/events">EVENTS</NavItem>
           <NavItem href="/" to="team">THE TEAM</NavItem>
           <NavItem href="/" to="gallery">GALLERY</NavItem>
         </div>

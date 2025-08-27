@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import React, { useState } from 'react';
 import Card from './BoardMemberCard';
+import { X } from "lucide-react";  // Import an icon for the close button
 import boardMembersDetails from './BoardFacultyDetails.json'; // Import JSON file
 
 const BoardFaculty = () => {
@@ -37,7 +38,7 @@ const BoardFaculty = () => {
       <h2 className="akira-expanded text-3xl md:text-5xl lg:text-5xl font-bold text-center text-white mb-6">THE <span className='text-[#E70C17]'>MASTERMINDS</span></h2>
       <div className="flex flex-col items-center space-y-10 md:space-y-10 relative">
         {/* HOD Card */}
-        <div className="relative flex items-center">
+        <div className="relative flex items-center cursor-pointer">
           <Card
             imageSrc={boardMembersDetails[0].imageUrl}
             title={boardMembersDetails[0].name}
@@ -55,7 +56,7 @@ const BoardFaculty = () => {
 
         {/* Club Coordinators */}
         <div className="flex flex-col space-y-10 md:flex-row md:space-y-0 md:gap-10 relative">
-          <div className="relative flex items-center">
+          <div className="relative flex items-center cursor-pointer">
             <Card
               imageSrc={boardMembersDetails[1].imageUrl}
               title={boardMembersDetails[1].name}
@@ -70,7 +71,7 @@ const BoardFaculty = () => {
               </div>
             )}
           </div>
-          <div className="relative flex items-center">
+          <div className="relative flex items-center cursor-pointer">
             <Card
               imageSrc={boardMembersDetails[2].imageUrl}
               title={boardMembersDetails[2].name}
@@ -94,10 +95,12 @@ const BoardFaculty = () => {
           onClick={handleClosePopup}
         >
           <div
-            className="bg-black text-white rounded-lg p-4 mt-16 max-w-3xl w-full mx-4 sm:mx-6 md:mx-12 max-h-[80vh] overflow-y-auto"
+            className="bg-black max-h-[70vh] max-w-2xl text-white rounded-lg p-4 mt-16 md:max-w-3xl w-full mx-4 sm:mx-6 md:mx-12 md:max-h-[80vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()} // Prevent closing the popup when clicking inside it
           >
+            
             <div className="flex flex-col items-center">
+             
               <Image
                 src={selectedMember.imageUrl}
                 alt={selectedMember.name}
@@ -108,7 +111,7 @@ const BoardFaculty = () => {
               />
               <h3 className="text-lg font-bold mb-2">{selectedMember.name}</h3>
               <p className="text-sm mb-4">{selectedMember.designation}</p>
-              <p className=" text-center">{selectedMember.description}</p>
+              <p className="text-justify">{selectedMember.description}</p>
             </div>
           </div>
         </div>

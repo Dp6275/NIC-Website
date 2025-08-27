@@ -36,7 +36,7 @@ export default function Workshops() {
                 containerStyle={{ height: "100%" }} // Preserve height
               >
                 {/* Front of the card */}
-                <div className="bg-background rounded-lg text-black overflow-hidden shadow-lg transition-all hover:shadow-xl relative cursor-pointer" style={{ height: "100%", width: "100%" }}>
+                <div className="bg-background rounded-lg text-black overflow-hidden shadow-lg transition-all hover:shadow-xl relative cursor-pointer grayscale" style={{ height: "100%", width: "100%" }}>
                   {/* Image container */}
                   <div className="relative w-full h-full" style={{ aspectRatio: "3/4" }}>
                     <Image
@@ -58,12 +58,13 @@ export default function Workshops() {
                         <Button
                           variant="outline"
                           className="text-sm px-4 py-5"
-                          onClick={() => handleFlip(index)} // Flip only when this button is clicked
+                          disabled
                         >
                           {workshop.detailsText}
                         </Button>
                         <Button
                           className="text-sm px-4 py-5"
+                          disabled
                           title="Registrations Closed"
                         >
                           {workshop.registerText}
@@ -104,7 +105,7 @@ export default function Workshops() {
                   containerStyle={{ height: "100%" }} // Preserve height
                 >
                   {/* Front of the card */}
-                  <div className="bg-background rounded-lg text-black overflow-hidden shadow-lg transition-all hover:shadow-xl relative cursor-pointer" style={{ height: "100%", width: "100%" }}>
+                  <div className="bg-background rounded-lg text-black overflow-hidden shadow-lg transition-all hover:shadow-xl relative cursor-pointer grayscale" style={{ height: "100%", width: "100%" }}>
                     {/* Image container */}
                     <div className="relative w-full h-full" style={{ aspectRatio: "3/4" }}>
                       <Image
@@ -126,12 +127,13 @@ export default function Workshops() {
                           <Button
                             variant="outline"
                             className="text-sm px-3 py-2"
-                            onClick={() => handleFlip(index + 3)} // Flip only when this button is clicked
+                            disabled
                           >
                             {workshop.detailsText}
                           </Button>
                           <Button
                             className="text-sm px-3 py-2"
+                            disabled
                             title="Registrations Closed"
                           >
                             {workshop.registerText}

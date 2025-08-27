@@ -5,15 +5,14 @@
     "image": "/events/2.png",
     "detailsText": "Details",
     "registerText": "Register",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSe6bcyzcnR4PLJgNetm8hDe1wxGH7kHBo_wNvG6S5zt2W4xOw/viewform?usp=sf_link",  
     "timings": "10:00 AM - 1:00 PM",
     "facultyCoordinators": "Dr. S. K. B. Sangeetha",
     "studentCoordinators": [
-
       {
-        "name": "Rohan Sharma ",
+        "name": "Rohan Sharma",
         "phone": "9352159601"
       },
-
       {
         "name": "WilliamCarey",
         "phone": "8050058844"
@@ -27,8 +26,7 @@
     "image": "/events/4.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall B",
-    "timings": "10:00 AM - 1:00 PM",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSfKs0ZmPRYWegfLQ6SKIrOCk8sl7xkjxud3_VdyCRD9-7x_5Q/viewform?usp=sf_link", 
     "facultyCoordinators": "Dr. B. Prabha",
     "studentCoordinators": [
       {
@@ -48,12 +46,12 @@
     "image": "/events/6.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall C",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLScGmFpGMR3W8IMtoGU7FvsBXzdVkwmIK9VxjZlTzcgqqS7s8w/viewform?usp=sf_link",
     "timings": "10:30 AM - 1:00 PM",
     "facultyCoordinators": "Dr. N. Bharathi Gopalsamy",
     "studentCoordinators": [
       {
-        "name": "Yuvasri ",
+        "name": "Yuvasri",
         "phone": "8610273156"
       },
       {
@@ -69,7 +67,7 @@
     "image": "/events/8.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall D",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSclG7dfAq6YBzB-yn5D2mCBUn6AkImnEYwuIs099mULVeBmeQ/viewform?usp=sf_link", 
     "timings": "9:00 AM - 11:00 AM",
     "facultyCoordinators": "Ms. P. Jayanthi",
     "studentCoordinators": [
@@ -78,7 +76,7 @@
         "phone": "6369732599"
       },
       {
-        "name": "Eswaramuthu M ",
+        "name": "Eswaramuthu M",
         "phone": "8072980209"
       }
     ],
@@ -90,7 +88,7 @@
     "image": "/events/9.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall E",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSeQ5L9zf-VtQkQAjIwP7RiIbj-WdTsabrK0cJ09_UBXLHGf-A/viewform?usp=sf_link", 
     "timings": "2:00 PM - 4:00 PM",
     "facultyCoordinators": "Dr. Jessy Sujana G",
     "studentCoordinators": [

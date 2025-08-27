@@ -5,7 +5,7 @@
     "image": "/events/1.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall A",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSfn6zftgRqhiKui69MbwdvKnk1h0Gd6qLdItxJ6lRgwzXe4Zw/viewform?usp=sf_link",
     "timings": "10:00 AM - 12:00 PM",
     "facultyCoordinators": "Mr. S. Sridhar",
     "studentCoordinators": [
@@ -26,7 +26,7 @@
     "image": "/events/5.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall B",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLScRqJBPHCAHM4jLTHdy7u2kKEMa4wJ-uGqZAfDIwI7wd20gSQ/viewform?usp=sf_link", 
     "timings": "1:00 PM - 3:00 PM",
     "facultyCoordinators": "Dr. R. Dayana",
     "studentCoordinators": [
@@ -47,7 +47,7 @@
     "image": "/events/7.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall C",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSfzferdlmi1j7lJxHynJLtbf3TmSMUCsURuEigHqG4DZzVsqA/viewform?usp=sf_link",  
     "timings": "3:30 PM - 5:30 PM",
     "facultyCoordinators": "Dr. R. Gayathri",
     "studentCoordinators": [
@@ -56,7 +56,7 @@
         "phone": "6379814068"
       },
       {
-        "name": "Raj Pranav Raghavan ",
+        "name": "Raj Pranav Raghavan",
         "phone": "9952087697"
       }
     ],
@@ -68,7 +68,7 @@
     "image": "/events/11.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall D",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSfHPSJgkG0sih8NxYRBYC9xEHdkH5MEsqV4o6og4L-S2MfR1A/viewform?usp=sf_link",
     "timings": "9:00 AM - 11:00 AM",
     "facultyCoordinators": "Ms. R. Deepa",
     "studentCoordinators": [
@@ -89,9 +89,9 @@
     "image": "/events/12.png",
     "detailsText": "Details",
     "registerText": "Register",
-    "venue": "Hall E",
+    "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSetay8lQj3y2aZkXy4WxYq4QflWRGrUDw8rY_olBOHT2ufvfA/viewform?usp=sf_link",  
     "timings": "2:00 PM - 4:00 PM",
-    "facultyCoordinators": "Dr. Augusta Kani ",
+    "facultyCoordinators": "Dr. Augusta Kani",
     "studentCoordinators": [
       {
         "name": "Anshula S",
