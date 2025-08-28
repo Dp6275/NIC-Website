@@ -14,7 +14,7 @@ const Card = ({ imageSrc, title, subtext, onClick, urldeg, dataSource }) => {
 
   return (
     <div
-      className="relative w-64 h-80 rounded-3xl overflow-hidden cursor-pointer group transition-transform duration-300 hover:scale-105 shadow-lg"
+      className="relative w-80 h-96 rounded-3xl overflow-hidden cursor-pointer group transition-transform duration-300 hover:scale-105 shadow-lg"
       onClick={handleFollowClick}
     >
       {/* Background Image */}
@@ -24,7 +24,7 @@ const Card = ({ imageSrc, title, subtext, onClick, urldeg, dataSource }) => {
           alt={title}
           fill
           className="object-cover"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
       </div>
 
@@ -32,7 +32,7 @@ const Card = ({ imageSrc, title, subtext, onClick, urldeg, dataSource }) => {
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
 
       {/* Smooth Fog Effect */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white/20  to-transparent backdrop-blur-sm opacity-75 transition-opacity transition-backdrop-blur duration-700 ease-out group-hover:opacity-85 group-hover:backdrop-blur-md"></div>
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white/20  to-transparent backdrop-blur-sm opacity-75 transition-opacity transition-backdrop-blur duration-700 ease-out group-hover:opacity-75  group-hover:backdrop-blur-md"></div>
 
       {/* Content */}
       <div className="absolute bottom-0 left-0 right-0 p-4 text-white z-10">
