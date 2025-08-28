@@ -16,6 +16,7 @@ import {
 } from "react-icons/fa";
 import boardMembersDetails from "@/components/BoardMembers/BoardFacultyDetails.json";
 import boardMembers from "@/components/BoardMembers/board.json";
+import MemberCarousel from "@/components/MemberCarousel/MemberCarousel";
 
 export default function DesignationPage() {
   const params = useParams();
@@ -57,6 +58,9 @@ export default function DesignationPage() {
       className="min-h-screen text-white"
       style={{ backgroundColor: "#040305" }}
     >
+      {/* Include MemberCarousel component */}
+      <MemberCarousel currentMemberName={member.name} />
+
       <div className="container mx-auto px-4 md:px-8 py-10 md:py-20 relative z-10">
         {/* Breadcrumbs */}
         <nav className="mt-20 align-middle justify-center mb-8">
