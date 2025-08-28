@@ -125,16 +125,23 @@ body {
   cursor: crosshair;
 }
 
+/* Show hand (pointer) when hovering/focusing/activating the crosshair element */
+.cursor-crosshair:hover,
+.cursor-crosshair:focus {
+  cursor: pointer;
+}
+
 /* on-click / active glow (apply to any element with .cursor-crosshair or .click-glow) */
 .cursor-crosshair:active,
 .cursor-crosshair:focus,
 .click-glow:active,
 button.click-glow:active,
 a.click-glow:active {
-  cursor: crosshair;
+  cursor: pointer;
   transform: translateZ(0) scale(0.995);
   animation: cursorGlow 0.9s ease-in-out infinite;
-  box-shadow: 0 0 10px rgba(231,12,23,0.95), 0 0 30px rgba(231,12,23,0.25);
+  /* removed red glow, use subtle neutral shadow */
+  box-shadow: 0 0 8px rgba(0,0,0,0.45), 0 0 18px rgba(0,0,0,0.08);
   outline: none;
 }
 
@@ -142,19 +149,19 @@ a.click-glow:active {
 .cursor-crosshair:focus,
 .click-glow:focus {
   outline: none;
-  box-shadow: 0 0 8px rgba(231,12,23,0.9);
+  box-shadow: 0 0 8px rgba(0,0,0,0.6);
 }
 
-/* glow animation */
+/* glow animation (neutralized) */
 @keyframes cursorGlow {
   0% {
-    box-shadow: 0 0 4px rgba(231,12,23,0.6), 0 0 12px rgba(231,12,23,0.12);
+    box-shadow: 0 0 4px rgba(0,0,0,0.25), 0 0 12px rgba(0,0,0,0.04);
   }
   50% {
-    box-shadow: 0 0 18px rgba(231,12,23,1), 0 0 42px rgba(231,12,23,0.28);
+    box-shadow: 0 0 12px rgba(0,0,0,0.45), 0 0 28px rgba(0,0,0,0.06);
   }
   100% {
-    box-shadow: 0 0 4px rgba(231,12,23,0.6), 0 0 12px rgba(231,12,23,0.12);
+    box-shadow: 0 0 4px rgba(0,0,0,0.25), 0 0 12px rgba(0,0,0,0.04);
   }
 }
 
@@ -164,29 +171,14 @@ a.click-glow:active {
   transition: box-shadow 0.2s, transform 0.12s;
 }
 
-/* Enhanced tooltip animations */
-@keyframes tooltipFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.tooltip-enter {
-  animation: tooltipFadeIn 0.3s ease-out;
-}
-
 /* Enhanced button hover effects */
 @keyframes buttonPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+    /* neutral pulse instead of red */
+    box-shadow: 0 0 0 0 rgba(0,0,0,0.12);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+    box-shadow: 0 0 0 10px rgba(0,0,0,0);
   }
 }
 

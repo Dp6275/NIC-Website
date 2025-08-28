@@ -37,26 +37,38 @@ const BoardOfDirectors = () => {
     const [isAutoScrolling, setIsAutoScrolling] = useState(total > itemsPerView);
     const [hoveredCard, setHoveredCard] = useState(null);
     const containerRef = useRef(null);
+    const innerRef = useRef(null);
     const touchStartX = useRef(null);
+
+    // If not enough items to infinite-scroll, keep the simple behavior
+    useEffect(() => {
+      if (total > itemsPerView) {
+        // initialize for infinite mode below (handled in render logic)
+      } else {
+        setCurrentIndex(0);
+      }
+    }, [total]);
 
     // auto-scroll (one-by-one). Reverse direction for 'left'
     useEffect(() => {
       if (!isAutoScrolling || total <= itemsPerView) return;
       const interval = setInterval(() => {
         setCurrentIndex((prev) => {
-          if (direction === "left") {
-            return prev <= 0 ? maxIndex : prev - 1;
-          } else {
-            return prev >= maxIndex ? 0 : prev + 1;
-          }
+          return direction === "left" ? prev - 1 : prev + 1;
         });
       }, 3000);
       return () => clearInterval(interval);
-    }, [isAutoScrolling, total, maxIndex, direction]);
+    }, [isAutoScrolling, total, direction]);
 
     // next / prev scroll one card
-    const next = () => setCurrentIndex((p) => (p >= maxIndex ? 0 : p + 1));
-    const prev = () => setCurrentIndex((p) => (p <= 0 ? maxIndex : p - 1));
+    const next = () => {
+      setIsAutoScrolling(false);
+      setCurrentIndex((p) => p + 1);
+    };
+    const prev = () => {
+      setIsAutoScrolling(false);
+      setCurrentIndex((p) => p - 1);
+    };
 
     // keyboard accessibility
     useEffect(() => {
@@ -68,7 +80,7 @@ const BoardOfDirectors = () => {
       };
       el.addEventListener("keydown", onKey);
       return () => el.removeEventListener("keydown", onKey);
-    }, [maxIndex]);
+    }, []);
 
     // touch handlers for swipe
     const onTouchStart = (e) => {
@@ -92,7 +104,7 @@ const BoardOfDirectors = () => {
       setIsAutoScrolling(total > itemsPerView);
     };
 
-    // Get the current 3 cards to display
+    // If not enough items for infinite mode, compute visible cards as before
     const getVisibleCards = () => {
       const visible = [];
       for (let i = 0; i < itemsPerView; i++) {
@@ -105,6 +117,55 @@ const BoardOfDirectors = () => {
     const visibleCards = getVisibleCards();
 
     if (displayMembers.length === 0) return null;
+
+    // Infinite setup when total > itemsPerView:
+    const clones = itemsPerView;
+    const isInfinite = total > itemsPerView;
+    // Build extended strip: last-clones + all + first-clones
+    const leftClones = isInfinite ? displayMembers.slice(-clones) : [];
+    const rightClones = isInfinite ? displayMembers.slice(0, clones) : [];
+    const extendedMembers = isInfinite ? [...leftClones, ...displayMembers, ...rightClones] : displayMembers;
+
+    // control transition enabling for seamless jump
+    const [isTransitionEnabled, setIsTransitionEnabled] = useState(true);
+
+    // initialize index for infinite mode
+    useEffect(() => {
+      if (isInfinite) {
+        setIsTransitionEnabled(false);
+        // start at first real item
+        setCurrentIndex(clones);
+        // re-enable transition after paint
+        requestAnimationFrame(() => requestAnimationFrame(() => setIsTransitionEnabled(true)));
+      } else {
+        setCurrentIndex(0);
+      }
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [total, isInfinite]);
+
+    // Handle transitionend to jump when at clone boundaries
+    useEffect(() => {
+      const el = innerRef.current;
+      if (!el || !isInfinite) return;
+      const onTransEnd = () => {
+        // forward boundary: moved into right clones region
+        if (currentIndex >= clones + total) {
+          // jump back to the equivalent real index (without transition)
+          setIsTransitionEnabled(false);
+          setCurrentIndex((idx) => idx - total);
+          // re-enable transition after layout
+          requestAnimationFrame(() => requestAnimationFrame(() => setIsTransitionEnabled(true)));
+        }
+        // backward boundary: moved into left clones region
+        if (currentIndex < clones) {
+          setIsTransitionEnabled(false);
+          setCurrentIndex((idx) => idx + total);
+          requestAnimationFrame(() => requestAnimationFrame(() => setIsTransitionEnabled(true)));
+        }
+      };
+      el.addEventListener("transitionend", onTransEnd);
+      return () => el.removeEventListener("transitionend", onTransEnd);
+    }, [currentIndex, clones, total, isInfinite]);
 
     return (
       <div className="mb-12" aria-roledescription="carousel">
@@ -138,57 +199,102 @@ const BoardOfDirectors = () => {
             <FaChevronLeft size={24} />
           </button>
 
-          {/* Cards Grid Container */}
-          {/* Smooth gliding container: full strip translated by currentIndex */}
+          {/* Cards Grid / Infinite Strip */}
           <div className="w-full max-w-6xl px-4 overflow-hidden">
-            <div
-              className="flex transition-transform duration-700 ease-out"
-              style={{
-                transform: `translateX(-${(currentIndex * 100) / itemsPerView}%)`,
-              }}
-            >
-              {displayMembers.map((member, idx) => (
-                <div
-                  key={member.id || `${member.name}-${idx}`}
-                  className="relative group flex-shrink-0"
-                  style={{ width: `${100 / itemsPerView}%`, padding: "0 0.75rem" }}
-                  onMouseEnter={(e) => {
-                    if (!member.placeholder) {
-                      setHoveredCard({ member, position: { x: e.clientX, y: e.clientY } });
-                    }
-                  }}
-                  onMouseMove={(e) => {
-                    if (!member.placeholder && hoveredCard) {
-                      setHoveredCard({ member, position: { x: e.clientX, y: e.clientY } });
-                    }
-                  }}
-                  onMouseLeave={() => setHoveredCard(null)}
-                >
-                  <div className="h-96 w-full">
-                    {member.placeholder ? (
-                      <div className="h-full flex items-center justify-center border-2 border-dashed border-red-600/50 rounded-2xl text-red-400/70 bg-black/20 backdrop-blur-sm">
-                        <div className="text-center">
-                          <div className="w-16 h-16 mx-auto mb-4 rounded-full border-2 border-dashed border-red-600/50 flex items-center justify-center">
-                            <span className="text-2xl">?</span>
+            {isInfinite ? (
+              <div
+                ref={innerRef}
+                className={`flex ${isTransitionEnabled ? "transition-transform duration-700 ease-out" : ""}`}
+                style={{
+                  transform: `translateX(-${(currentIndex * 100) / itemsPerView}%)`,
+                }}
+              >
+                {extendedMembers.map((member, idx) => (
+                  <div
+                    key={member.id || `${member.name || "ph"}-${idx}`}
+                    className="relative group flex-shrink-0"
+                    style={{ width: `${100 / itemsPerView}%`, padding: "0 0.75rem" }}
+                    onMouseEnter={(e) => {
+                      if (!member.placeholder) {
+                        setHoveredCard({ member, position: { x: e.clientX, y: e.clientY } });
+                      }
+                    }}
+                    onMouseMove={(e) => {
+                      if (!member.placeholder && hoveredCard) {
+                        setHoveredCard({ member, position: { x: e.clientX, y: e.clientY } });
+                      }
+                    }}
+                    onMouseLeave={() => setHoveredCard(null)}
+                  >
+                    <div className="h-96 w-full">
+                      {member.placeholder ? (
+                        <div className="h-full flex items-center justify-center border-2 border-dashed border-red-600/50 rounded-2xl text-red-400/70 bg-black/20 backdrop-blur-sm">
+                          <div className="text-center">
+                            <div className="w-16 h-16 mx-auto mb-4 rounded-full border-2 border-dashed border-red-600/50 flex items-center justify-center">
+                              <span className="text-2xl">?</span>
+                            </div>
+                            <p className="font-semibold">Coming Soon</p>
                           </div>
-                          <p className="font-semibold">Coming Soon</p>
                         </div>
-                      </div>
-                    ) : (
-                      <div className="h-full transform transition-all duration-500 hover:scale-105 hover:rotate-1">
-                        <Card
-                          imageSrc={member.imageUrl || "/default-image.jpg"}
-                          title={member.name}
-                          subtext={member.designation}
-                          urldeg={member.urldeg}
-                          dataSource="board"
-                        />
-                      </div>
-                    )}
+                      ) : (
+                        <div className="h-full transform transition-all duration-500 hover:scale-105 hover:rotate-1">
+                          <Card
+                            imageSrc={member.imageUrl || "/default-image.jpg"}
+                            title={member.name}
+                            subtext={member.designation}
+                            urldeg={member.urldeg}
+                            dataSource="board"
+                          />
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-3 gap-6 w-full max-w-6xl px-4">
+                {visibleCards.map((member, idx) => (
+                  <div
+                    key={member.id || `${member.name}-${idx}`}
+                    className="relative group"
+                    onMouseEnter={(e) => {
+                      if (!member.placeholder) {
+                        setHoveredCard({ member, position: { x: e.clientX, y: e.clientY } });
+                      }
+                    }}
+                    onMouseMove={(e) => {
+                      if (!member.placeholder && hoveredCard) {
+                        setHoveredCard({ member, position: { x: e.clientX, y: e.clientY } });
+                      }
+                    }}
+                    onMouseLeave={() => setHoveredCard(null)}
+                  >
+                    <div className="h-96 w-full">
+                      {member.placeholder ? (
+                        <div className="h-full flex items-center justify-center border-2 border-dashed border-red-600/50 rounded-2xl text-red-400/70 bg-black/20 backdrop-blur-sm">
+                          <div className="text-center">
+                            <div className="w-16 h-16 mx-auto mb-4 rounded-full border-2 border-dashed border-red-600/50 flex items-center justify-center">
+                              <span className="text-2xl">?</span>
+                            </div>
+                            <p className="font-semibold">Coming Soon</p>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="h-full transform transition-all duration-500 hover:scale-105 hover:rotate-1">
+                          <Card
+                            imageSrc={member.imageUrl || "/default-image.jpg"}
+                            title={member.name}
+                            subtext={member.designation}
+                            urldeg={member.urldeg}
+                            dataSource="board"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Right Arrow */}
@@ -203,23 +309,7 @@ const BoardOfDirectors = () => {
           </button>
         </div>
 
-        {/* Dots Indicator */}
-        {total > itemsPerView && (
-          <div className="flex justify-center mt-8 space-x-3">
-            {Array.from({ length: maxIndex + 1 }, (_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrentIndex(i)}
-                className={`w-4 h-4 rounded-full transition-all duration-300 transform hover:scale-125 ${
-                  i === currentIndex 
-                    ? "bg-red-600 shadow-lg shadow-red-600/50" 
-                    : "bg-gray-600 hover:bg-gray-500"
-                }`}
-                aria-label={`Go to slide ${i + 1}`}
-              />
-            ))}
-          </div>
-        )}
+       
 
         {/* Custom Tooltip */}
         {hoveredCard && (
