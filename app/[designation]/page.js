@@ -11,7 +11,7 @@ export default async function DesignationPage({ params }) {
 
   // Filter faculty details based on designation
   const facultyDetails = boardMembersDetails.filter(
-    (member) => member.designation && member.designation.toLowerCase() === designation.toLowerCase()
+    (member) => member.urldeg && member.urldeg.toLowerCase() === designation.toLowerCase()
   );
 
   // Filter board members based on urldeg (instead of designation)
