@@ -110,3 +110,86 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes borderGlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Custom cursor styles */
+.cursor-crosshair {
+  cursor: crosshair;
+}
+
+/* on-click / active glow (apply to any element with .cursor-crosshair or .click-glow) */
+.cursor-crosshair:active,
+.cursor-crosshair:focus,
+.click-glow:active,
+button.click-glow:active,
+a.click-glow:active {
+  cursor: crosshair;
+  transform: translateZ(0) scale(0.995);
+  animation: cursorGlow 0.9s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(231,12,23,0.95), 0 0 30px rgba(231,12,23,0.25);
+  outline: none;
+}
+
+/* subtle focus styling for keyboard users */
+.cursor-crosshair:focus,
+.click-glow:focus {
+  outline: none;
+  box-shadow: 0 0 8px rgba(231,12,23,0.9);
+}
+
+/* glow animation */
+@keyframes cursorGlow {
+  0% {
+    box-shadow: 0 0 4px rgba(231,12,23,0.6), 0 0 12px rgba(231,12,23,0.12);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(231,12,23,1), 0 0 42px rgba(231,12,23,0.28);
+  }
+  100% {
+    box-shadow: 0 0 4px rgba(231,12,23,0.6), 0 0 12px rgba(231,12,23,0.12);
+  }
+}
+
+/* helper: apply crosshair+glow quickly to interactive controls */
+.click-glow {
+  cursor: crosshair;
+  transition: box-shadow 0.2s, transform 0.12s;
+}
+
+/* Enhanced tooltip animations */
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tooltip-enter {
+  animation: tooltipFadeIn 0.3s ease-out;
+}
+
+/* Enhanced button hover effects */
+@keyframes buttonPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+  }
+}
+
+.btn-pulse:hover {
+  animation: buttonPulse 1.5s infinite;
+}
