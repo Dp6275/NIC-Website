@@ -7,7 +7,7 @@ const BoardOfDirectors = () => {
       <h2 className="akira-expanded text-3xl md:text-5xl lg:text-5xl font-bold text-center text-white mb-16">
         MEET <span className="text-[#E70C17]">THE CREW</span>
       </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-y-16 justify-items-center">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-12 gap-x-6 justify-items-center">
         {boardMembers.map((member, index) => (
           <Card
             key={index}
@@ -15,6 +15,7 @@ const BoardOfDirectors = () => {
             title={member.name}
             subtext={member.designation}
             urldeg={member.urldeg}
+            dataSource="board" // Indicating data is from board.json
           />
         ))}
       </div>

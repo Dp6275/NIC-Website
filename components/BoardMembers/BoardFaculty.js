@@ -2,8 +2,7 @@
 import Image from "next/image";
 import React, { useState } from "react";
 import Card from "./BoardMemberCard";
-import { X } from "lucide-react"; // Import an icon for the close button
-import boardMembersDetails from "./BoardFacultyDetails.json"; // Import JSON file
+import boardMembersDetails from "./BoardFacultyDetails.json";
 
 const BoardFaculty = () => {
   const [selectedMember, setSelectedMember] = useState(null);
@@ -49,6 +48,7 @@ const BoardFaculty = () => {
             onClick={() => handleCardClick(boardMembersDetails[0])}
             onMouseEnter={() => handleMouseEnter(boardMembersDetails[0])}
             onMouseLeave={handleMouseLeave}
+            dataSource="faculty" // Indicating data is from BoardFacultyDetails.json
           />
           {hoveredMember &&
             hoveredMember.name === boardMembersDetails[0].name && (
@@ -69,6 +69,7 @@ const BoardFaculty = () => {
               onClick={() => handleCardClick(boardMembersDetails[1])}
               onMouseEnter={() => handleMouseEnter(boardMembersDetails[1])}
               onMouseLeave={handleMouseLeave}
+              dataSource="faculty" // Indicating data is from BoardFacultyDetails.json
             />
             {hoveredMember &&
               hoveredMember.name === boardMembersDetails[1].name && (
@@ -86,6 +87,7 @@ const BoardFaculty = () => {
               onClick={() => handleCardClick(boardMembersDetails[2])}
               onMouseEnter={() => handleMouseEnter(boardMembersDetails[2])}
               onMouseLeave={handleMouseLeave}
+              dataSource="faculty" // Indicating data is from BoardFacultyDetails.json
             />
             {hoveredMember &&
               hoveredMember.name === boardMembersDetails[2].name && (
@@ -104,7 +106,7 @@ const BoardFaculty = () => {
         >
           <div
             className="bg-black max-h-[70vh] max-w-2xl text-white rounded-lg p-4 mt-16 md:max-w-3xl w-full mx-4 sm:mx-6 md:mx-12 md:max-h-[80vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()} // Prevent closing the popup when clicking inside it
+            onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-col items-center">
               <Image
@@ -112,8 +114,8 @@ const BoardFaculty = () => {
                 alt={selectedMember.name}
                 loading="eager"
                 className="w-24 h-24 rounded-full mb-4"
-                width={96} // Provide width
-                height={96} // Provide height
+                width={96}
+                height={96}
               />
               <h3 className="text-lg font-bold mb-2">{selectedMember.name}</h3>
               <p className="text-sm mb-4">{selectedMember.designation}</p>
