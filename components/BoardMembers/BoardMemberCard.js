@@ -12,14 +12,6 @@ const Card = ({ imageSrc, title, subtext, onClick, urldeg, dataSource }) => {
     }
   };
 
-  // Determine tick color based on data source
-  const getTickColor = () => {
-    if (dataSource === "faculty") {
-      return "bg-yellow-500"; // Golden/Yellow for faculty data
-    }
-    return "bg-blue-500"; // Blue for board member data
-  };
-
   return (
     <div
       className="relative w-64 h-80 rounded-3xl overflow-hidden cursor-pointer group transition-transform duration-300 hover:scale-105 shadow-lg"
@@ -39,28 +31,13 @@ const Card = ({ imageSrc, title, subtext, onClick, urldeg, dataSource }) => {
       {/* Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
 
-      {/* Fog Effect */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white/10 via-white/5 to-transparent backdrop-blur-[4px] opacity-60"></div>
+      {/* Smooth Fog Effect */}
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white/20  to-transparent backdrop-blur-sm opacity-75 transition-opacity transition-backdrop-blur duration-700 ease-out group-hover:opacity-85 group-hover:backdrop-blur-md"></div>
 
       {/* Content */}
       <div className="absolute bottom-0 left-0 right-0 p-4 text-white z-10">
         <div className="flex items-center gap-2 mb-2">
           <h2 className="text-lg font-semibold text-white">{title}</h2>
-          <div
-            className={`w-5 h-5 ${getTickColor()} rounded-full flex items-center justify-center`}
-          >
-            <svg
-              className="w-3 h-3 text-white"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-            >
-              <path
-                fillRule="evenodd"
-                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </div>
         </div>
         <p className="text-gray-200 text-xs leading-relaxed mb-3">{subtext}</p>
       </div>
