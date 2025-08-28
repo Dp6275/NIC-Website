@@ -1,6 +1,7 @@
 [
   {
     "name": "Dr. P Chitra",
+    "urldeg": "hod",
     "designation": "HOD",
     "imageUrl": "/chitra.jpg",
     "heading": "Dr. P Chitra - Head of Department",
@@ -8,14 +9,15 @@
   },
   {
     "name": "Dr. Meenakshi",
+    "urldeg": "faculty-coordinator-1",
     "designation": "Faculty Coordinator",
     "imageUrl": "/meena.jpg",
     "heading": "Dr. Meenakshi - Club Coordinator",
     "description": "Dr. K. Meenakshi is an accomplished academic with over 20 years of experience in Computer Science and Engineering, recognized for her significant contributions to Cloud Server Storage Security and Blockchain Technology. She earned her Ph.D. in 2022 from Saveetha Institute of Medical and Technical Sciences, with a dissertation focused on Cloud Server Storage Security using Blockchain Technology, underscoring her expertise in cutting-edge security solutions. \n\nPrior to her Ph.D., Dr. Meenakshi completed her M.Tech. in Computer Science and Engineering at Dr. MGR Educational and Research Institute, Chennai, graduating with an impressive CGPA of 9.29 as the University’s Gold Medalist and First-Rank holder. She laid her academic foundation at Raja College of Engineering and Technology, Madurai Kamaraj University, where she earned her Bachelor of Engineering degree in Computer Science and Engineering with First Class Distinction, achieving 82%. \n\nDr. Meenakshi has held various academic roles throughout her career. Since June 2016, she has served as an Assistant Professor at SRM Institute of Science and Technology, Chennai, where she has made substantial contributions to both teaching and research. Prior to this, she worked as an Assistant Professor at Dr. MGR Educational and Research Institute, Chennai, from January 2011 to June 2016. She also served as a Lecturer at Vickram College of Engineering, Madurai, from May 2007 to October 2009, at PTR College of Engineering and Technology, Madurai, from June 2004 to April 2007, and at KLN College of Engineering, Madurai, from February 2004 to May 2004. \n\nAt SRM Institute of Science and Technology, Dr. Meenakshi has taught key subjects such as Computer Architecture, Database Management Systems, Design Thinking, Operating Systems, and Computer Networks. In addition to her teaching role, she is an active researcher and has organized several specialized workshops and conferences. She has published over 30 papers in well-regarded international journals and conferences, holds 4 patents, and has authored a book. Her research work is indexed in Scopus and other leading databases. \n\nDr. Meenakshi has organized numerous workshops and training programs addressing contemporary technological issues, demonstrating her commitment to bridging the gap between academia and industry. In March 2023, she completed a 3-day Design Thinking training program organized by the School of Design Thinking at Intellect, Chennai. Additionally, she completed the UHV-1 training program conducted by SRMIST, Kattankulathur, and the Network Security Fundamentals training program conducted by VIT in collaboration with Palo Alto Networks Ltd through the ICT Academy. \n\nBeyond the classroom, Dr. Meenakshi has played a pivotal role in coordinating major national and international technical symposia and conferences, enriching the academic atmosphere and fostering collaboration within the research community. Her dedication to advancing both technology and education has established her as a prominent figure in her field."
-  }
-  ,
+  },
   {
     "name": "Dr. Arun Nehru",
+    "urldeg": "faculty-coordinator-2",
     "designation": "Faculty Coordinator",
     "imageUrl": "/arun.jpg",
     "heading": "Dr. Arun Nehru - Club Coordinator",
