@@ -1,6 +1,7 @@
 [
   {
     "name": "Dr. P Chitra",
+    "urldeg": "hod",
     "designation": "HOD",
     "imageUrl": "/chitra.jpg",
     "heading": "Dr. P Chitra - Head of Department",
@@ -8,6 +9,7 @@
   },
   {
     "name": "Dr. Meenakshi",
+    "urldeg": "faculty-coordinator-1",
     "designation": "Faculty Coordinator",
     "imageUrl": "/meena.jpg",
     "heading": "Dr. Meenakshi - Club Coordinator",
@@ -16,6 +18,7 @@
   ,
   {
     "name": "Dr. Arun Nehru",
+    "urldeg": "faculty-coordinator-2",
     "designation": "Faculty Coordinator",
     "imageUrl": "/arun.jpg",
     "heading": "Dr. Arun Nehru - Club Coordinator",
