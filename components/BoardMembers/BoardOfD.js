@@ -33,9 +33,11 @@ const BoardOfDirectors = () => {
     const total = displayMembers.length;
     const maxIndex = Math.max(0, total - itemsPerView);
 
+    // All hooks must be called at the top level
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isAutoScrolling, setIsAutoScrolling] = useState(total > itemsPerView);
     const [hoveredCard, setHoveredCard] = useState(null);
+    const [isTransitionEnabled, setIsTransitionEnabled] = useState(true);
     const containerRef = useRef(null);
     const innerRef = useRef(null);
     const touchStartX = useRef(null);
@@ -60,16 +62,6 @@ const BoardOfDirectors = () => {
       return () => clearInterval(interval);
     }, [isAutoScrolling, total, direction]);
 
-    // next / prev scroll one card
-    const next = () => {
-      setIsAutoScrolling(false);
-      setCurrentIndex((p) => p + 1);
-    };
-    const prev = () => {
-      setIsAutoScrolling(false);
-      setCurrentIndex((p) => p - 1);
-    };
-
     // keyboard accessibility
     useEffect(() => {
       const el = containerRef.current;
@@ -81,6 +73,58 @@ const BoardOfDirectors = () => {
       el.addEventListener("keydown", onKey);
       return () => el.removeEventListener("keydown", onKey);
     }, []);
+
+    // Initialize index for infinite mode
+    useEffect(() => {
+      const clones = itemsPerView;
+      const isInfinite = total > itemsPerView;
+      if (isInfinite) {
+        setIsTransitionEnabled(false);
+        // start at first real item
+        setCurrentIndex(clones);
+        // re-enable transition after paint
+        requestAnimationFrame(() => requestAnimationFrame(() => setIsTransitionEnabled(true)));
+      } else {
+        setCurrentIndex(0);
+      }
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [total]);
+
+    // Handle transitionend to jump when at clone boundaries
+    useEffect(() => {
+      const clones = itemsPerView;
+      const isInfinite = total > itemsPerView;
+      const el = innerRef.current;
+      if (!el || !isInfinite) return;
+      const onTransEnd = () => {
+        // forward boundary: moved into right clones region
+        if (currentIndex >= clones + total) {
+          // jump back to the equivalent real index (without transition)
+          setIsTransitionEnabled(false);
+          setCurrentIndex((idx) => idx - total);
+          // re-enable transition after layout
+          requestAnimationFrame(() => requestAnimationFrame(() => setIsTransitionEnabled(true)));
+        }
+        // backward boundary: moved into left clones region
+        if (currentIndex < clones) {
+          setIsTransitionEnabled(false);
+          setCurrentIndex((idx) => idx + total);
+          requestAnimationFrame(() => requestAnimationFrame(() => setIsTransitionEnabled(true)));
+        }
+      };
+      el.addEventListener("transitionend", onTransEnd);
+      return () => el.removeEventListener("transitionend", onTransEnd);
+    }, [currentIndex, total]);
+
+    // next / prev scroll one card
+    const next = () => {
+      setIsAutoScrolling(false);
+      setCurrentIndex((p) => p + 1);
+    };
+    const prev = () => {
+      setIsAutoScrolling(false);
+      setCurrentIndex((p) => p - 1);
+    };
 
     // touch handlers for swipe
     const onTouchStart = (e) => {
@@ -116,6 +160,7 @@ const BoardOfDirectors = () => {
 
     const visibleCards = getVisibleCards();
 
+    // Early return after all hooks
     if (displayMembers.length === 0) return null;
 
     // Infinite setup when total > itemsPerView:
@@ -125,47 +170,6 @@ const BoardOfDirectors = () => {
     const leftClones = isInfinite ? displayMembers.slice(-clones) : [];
     const rightClones = isInfinite ? displayMembers.slice(0, clones) : [];
     const extendedMembers = isInfinite ? [...leftClones, ...displayMembers, ...rightClones] : displayMembers;
-
-    // control transition enabling for seamless jump
-    const [isTransitionEnabled, setIsTransitionEnabled] = useState(true);
-
-    // initialize index for infinite mode
-    useEffect(() => {
-      if (isInfinite) {
-        setIsTransitionEnabled(false);
-        // start at first real item
-        setCurrentIndex(clones);
-        // re-enable transition after paint
-        requestAnimationFrame(() => requestAnimationFrame(() => setIsTransitionEnabled(true)));
-      } else {
-        setCurrentIndex(0);
-      }
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [total, isInfinite]);
-
-    // Handle transitionend to jump when at clone boundaries
-    useEffect(() => {
-      const el = innerRef.current;
-      if (!el || !isInfinite) return;
-      const onTransEnd = () => {
-        // forward boundary: moved into right clones region
-        if (currentIndex >= clones + total) {
-          // jump back to the equivalent real index (without transition)
-          setIsTransitionEnabled(false);
-          setCurrentIndex((idx) => idx - total);
-          // re-enable transition after layout
-          requestAnimationFrame(() => requestAnimationFrame(() => setIsTransitionEnabled(true)));
-        }
-        // backward boundary: moved into left clones region
-        if (currentIndex < clones) {
-          setIsTransitionEnabled(false);
-          setCurrentIndex((idx) => idx + total);
-          requestAnimationFrame(() => requestAnimationFrame(() => setIsTransitionEnabled(true)));
-        }
-      };
-      el.addEventListener("transitionend", onTransEnd);
-      return () => el.removeEventListener("transitionend", onTransEnd);
-    }, [currentIndex, clones, total, isInfinite]);
 
     return (
       <div className="mb-12" aria-roledescription="carousel">
@@ -193,10 +197,11 @@ const BoardOfDirectors = () => {
             onClick={prev}
             disabled={total <= itemsPerView}
             aria-label="Previous"
-            className="absolute left-0 z-20 bg-gradient-to-r from-red-600 to-red-700 text-white p-4 rounded-full hover:from-red-500 hover:to-red-600 transition-all duration-300 shadow-2xl transform hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{ left: "-60px" }}
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <FaChevronLeft size={24} />
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
           </button>
 
           {/* Cards Grid / Infinite Strip */}
@@ -302,10 +307,11 @@ const BoardOfDirectors = () => {
             onClick={next}
             disabled={total <= itemsPerView}
             aria-label="Next"
-            className="absolute right-0 z-20 bg-gradient-to-r from-red-600 to-red-700 text-white p-4 rounded-full hover:from-red-500 hover:to-red-600 transition-all duration-300 shadow-2xl transform hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{ right: "-60px" }}
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <FaChevronRight size={24} />
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
           </button>
         </div>
 
@@ -342,10 +348,10 @@ const BoardOfDirectors = () => {
       </h2>
 
       {/* Normal members: auto-scroll to the right */}
-      <Carousel members={normalMembers} title="Board Members" direction="right" />
+      <Carousel members={normalMembers} title="Senior Board Of Directors" direction="right" />
 
       {/* Joint members: auto-scroll to the left */}
-      <Carousel members={jointMembers} title="Joint Members" direction="left" />
+      <Carousel members={jointMembers} title="Joint Board Of Directors" direction="left" />
     </div>
   );
 };
