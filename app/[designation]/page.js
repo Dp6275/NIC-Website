@@ -9,11 +9,7 @@ import {
   FaLinkedin,
   FaTwitter,
   FaEnvelope,
-  FaPhone,
-  FaMapMarkerAlt,
   FaHome,
-  FaChevronRight,
-  FaStar,
   FaQuoteLeft,
   FaQuoteRight,
 } from "react-icons/fa";
@@ -25,9 +21,30 @@ export default function DesignationPage() {
   const params = useParams();
   const designation = String(params.designation ?? "");
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     setIsLoaded(true);
+
+    // Check if window is available (client-side)
+    const checkMobile = () => {
+      if (typeof window !== "undefined") {
+        setIsMobile(window.innerWidth < 768);
+      }
+    };
+
+    // Initial check
+    checkMobile();
+
+    // Add event listener for window resize
+    if (typeof window !== "undefined") {
+      window.addEventListener("resize", checkMobile);
+
+      // Cleanup
+      return () => window.removeEventListener("resize", checkMobile);
+    }
   }, []);
 
   // Filter faculty details based on designation
@@ -74,13 +91,14 @@ export default function DesignationPage() {
   // Assuming only one member per designation, take the first
   const member = allMembers[0];
 
+  // Prevent hydration mismatch by not using isMobile until mounted
+  const shouldUseMobileStyles = isMounted && isMobile;
+
   return (
     <div
       className="min-h-screen text-white relative overflow-hidden"
       style={{ backgroundColor: "#040305" }}
     >
-      {/* Include MemberCarousel component */}
-      <MemberCarousel currentMemberName={member.name} />
 
       {/* Animated background elements */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -106,185 +124,215 @@ export default function DesignationPage() {
         />
       </div>
 
-      {/* Main Content Container with consistent spacing */}
-      <div className="container mx-auto px-6 lg:px-12 py-10 md:py-20 relative z-10 max-w-7xl">
-        {/* Breadcrumbs */}
-        <nav
-          className={`mt-20 mb-12 transition-all duration-1000 ${
-            isLoaded ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-          }`}
-        >
-          <ol className="flex items-center space-x-2 text-sm text-gray-400">
-            <li>
-              <Link
-                href="/"
-                className="flex items-center hover:text-white transition-colors group"
-              >
-                <FaHome className="mr-1 group-hover:scale-110 transition-transform duration-300" />
-                <span className="hidden sm:inline">Home</span>
-              </Link>
-            </li>
-            <li>
-              <FaChevronRight className="text-gray-500 animate-pulse" />
-            </li>
-            <li className="text-white font-semibold truncate max-w-64 sm:max-w-none">
-              {member.name}
-            </li>
-          </ol>
-        </nav>
+      {/* Main Content Container with reduced padding */}
+      <div className="container mx-auto px-2 sm:px-4 lg:px-6 py-10 md:py-20 relative z-10 max-w-full">
 
-        {/* Batman/FilmBox Inspired Hero Layout */}
+        {/* Hero Layout - Background Image with Overlapping Text */}
         <div
-          className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-20 items-center mb-16 md:mb-24 transition-all duration-1000 delay-300 ${
+          className={`relative min-h-[70vh] sm:min-h-[80vh] mb-8 transition-all duration-1000 delay-300 ${
             isLoaded ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"
           }`}
         >
-          {/* Left Content Section */}
-          <div className="space-y-8 lg:pr-8 min-w-0 overflow-hidden">
-            {/* Member Name - Large Title */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-bold akira-expanded leading-tight bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent animate-pulse-slow break-words hyphens-auto max-w-full overflow-hidden">
-              {member.name}
-            </h1>
-
-            {/* Designation with enhanced styling */}
-            <div className="flex items-center gap-3">
-              <span className="text-white text-xl md:text-2xl font-bold">
-                {member.designation}
-              </span>
-            </div>
-
-            {/* Quote/Description with enhanced styling */}
-            <div className="space-y-8">
-              <div className="relative pl-8 pr-8">
-                <FaQuoteLeft className="absolute top-0 left-0 text-2xl text-red-500/30" />
-                <p className="text-gray-300 text-base md:text-lg lg:text-xl leading-relaxed pl-6 pr-6 italic">
-                  {member.quote
-                    ? `${member.quote}`
-                    : member.description ||
-                      member.bio ||
-                      "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
-                </p>
-                <FaQuoteRight className="absolute bottom-0 right-0 text-2xl text-red-500/30" />
-              </div>
-
-              {/* Bio section */}
-              {member.bio && (
-                <div className="pt-2">
-                  <p className="text-gray-400 text-sm md:text-base leading-relaxed">
-                    {member.bio}
-                  </p>
-                </div>
-              )}
-
-              {/* Social Media Links */}
-              <div className="flex flex-wrap items-center gap-4 pt-4">
-                <div className="flex items-center gap-8">
-                  {member.instagram && (
-                    <a
-                      href={member.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-pink-500 hover:text-pink-400 transition-all duration-300 transform hover:scale-110"
-                    >
-                      <FaInstagram size={28} />
-                    </a>
-                  )}
-                  {member.linkedin && (
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-500 hover:text-blue-400 transition-all duration-300 transform hover:scale-110"
-                    >
-                      <FaLinkedin size={28} />
-                    </a>
-                  )}
-                  {member.github && (
-                    <a
-                      href={member.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-300 hover:text-white transition-all duration-300 transform hover:scale-110"
-                    >
-                      <FaGithub size={28} />
-                    </a>
-                  )}
-                  {member.x && (
-                    <a
-                      href={member.x}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-300 hover:text-blue-400 transition-all duration-300 transform hover:scale-110"
-                    >
-                      <FaTwitter size={28} />
-                    </a>
-                  )}
-                  {member.mailid && (
-                    <a
-                      href={`mailto:${member.mailid}`}
-                      className="text-red-500 hover:text-red-400 transition-all duration-300 transform hover:scale-110"
-                    >
-                      <FaEnvelope size={28} />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {/* Additional info if available */}
-              {member.researchInterests && (
-                <div>
-                  <h3 className="text-lg md:text-xl font-semibold text-white">
-                    Research Interests
-                  </h3>
-                  <p className="text-gray-300 text-base md:text-lg leading-relaxed">
-                    {member.researchInterests}
-                  </p>
-                </div>
-              )}
-
-              {member.publications && (
-                <div>
-                  <h3 className="text-lg md:text-xl font-semibold text-white">
-                    Publications
-                  </h3>
-                  <ul className="list-disc list-inside space-y-2 text-gray-300 text-base md:text-lg leading-relaxed">
-                    {member.publications.map((pub, index) => (
-                      <li key={index}>{pub}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
+          {/* Background Image positioned to the right */}
+          <div className="absolute inset-0 overflow-hidden">
+            <div
+              className="absolute right-0 top-0 w-full h-full bg-cover bg-right bg-no-repeat opacity-90"
+              style={{
+                backgroundImage: `url(${
+                  member.detailImageUrl || member.imageUrl || "/default-image.jpg"
+                })`,
+                backgroundSize: shouldUseMobileStyles ? "contain" : "auto 100%",
+                backgroundPosition: shouldUseMobileStyles
+                  ? "center"
+                  : "right center",
+                width: shouldUseMobileStyles ? "100%" : "65%",
+              }}
+            />
+            {/* Gradient overlay for better text readability - DECREASED TRANSPARENCY */}
+            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-black/40 to-black/85" />
           </div>
 
-          {/* Right Image Section */}
-          <div className="relative flex-shrink-0">
-            {/* Background decorative elements */}
-            <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 to-transparent rounded-xl blur-3xl"></div>
-            <div className="absolute inset-0 bg-gradient-to-tl from-red-500/10 to-transparent rounded-xl blur-3xl"></div>
+          {/* Content Section - Text on the Left with reduced padding */}
+          <div className="relative z-10 h-full flex items-center min-h-[70vh] sm:min-h-[80vh]">
+            <div className="w-full px-4 sm:px-6 lg:px-8">
+              <div className="max-w-3xl mr-auto space-y-3 sm:space-y-4">
+                {/* Member Name - Allow text to wrap and overlap */}
+                <h1
+                  className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold akira-expanded leading-tight text-white break-words"
+                  style={{
+                    textShadow:
+                      "3px 3px 6px rgba(0,0,0,0.9), 1px 1px 3px rgba(0,0,0,1), 0 0 10px rgba(0,0,0,0.7)",
+                  }}
+                >
+                  {member.name}
+                </h1>
 
-            <Image
-              src={member.imageUrl || "/default-image.jpg"}
-              alt={member.name}
-              width={300}
-              height={400}
-              className="relative rounded-xl border-4 md:border-8 border-red-600 shadow-2xl w-72 h-72 md:w-80 md:h-96 lg:w-96 lg:h-[450px] object-cover"
-            />
+                {/* Designation with reduced styling */}
+                <div className="flex items-center gap-3">
+                  <span
+                    className="text-white text-base sm:text-lg md:text-xl lg:text-2xl font-bold"
+                    style={{
+                      textShadow:
+                        "2px 2px 4px rgba(0,0,0,0.9), 0 0 8px rgba(0,0,0,0.7)",
+                    }}
+                  >
+                    {member.designation}
+                  </span>
+                </div>
+
+                {/* Quote/Description - Reduced Size */}
+                <div className="space-y-3 sm:space-y-4">
+                  <div className="relative">
+                    <FaQuoteLeft className="text-lg sm:text-xl text-red-400/80 mb-2" />
+                    <p
+                      className="text-white text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed italic font-medium pl-5"
+                      style={{
+                        textShadow:
+                          "2px 2px 4px rgba(0,0,0,1), 1px 1px 2px rgba(0,0,0,0.9), 0 0 8px rgba(0,0,0,0.8)",
+                      }}
+                    >
+                      {member.quote
+                        ? `${member.quote}`
+                        : member.description ||
+                          member.bio ||
+                          "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
+                    </p>
+                    <FaQuoteRight className="text-lg sm:text-xl text-red-400/80 mt-2 ml-auto block w-fit" />
+                  </div>
+
+                  {/* Bio section - Reduced Size */}
+                  {member.bio && (
+                    <div className="pt-1">
+                      <p
+                        className="text-gray-200 text-xs sm:text-sm md:text-base leading-relaxed"
+                        style={{
+                          textShadow:
+                            "1px 1px 3px rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.7)",
+                        }}
+                      >
+                        {member.bio}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Social Media Links - Reduced Size */}
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-3">
+                    <div className="flex items-center gap-3 sm:gap-4 md:gap-5 flex-wrap">
+                      {member.instagram && (
+                        <a
+                          href={member.instagram}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-pink-400 hover:text-pink-300 transition-all duration-300 transform hover:scale-125 drop-shadow-2xl"
+                          aria-label="Instagram"
+                        >
+                          <FaInstagram size={shouldUseMobileStyles ? 20 : 24} />
+                        </a>
+                      )}
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-400 hover:text-blue-300 transition-all duration-300 transform hover:scale-125 drop-shadow-2xl"
+                          aria-label="LinkedIn"
+                        >
+                          <FaLinkedin size={shouldUseMobileStyles ? 20 : 24} />
+                        </a>
+                      )}
+                      {member.github && (
+                        <a
+                          href={member.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-200 hover:text-white transition-all duration-300 transform hover:scale-125 drop-shadow-2xl"
+                          aria-label="GitHub"
+                        >
+                          <FaGithub size={shouldUseMobileStyles ? 20 : 24} />
+                        </a>
+                      )}
+                      {member.x && (
+                        <a
+                          href={member.x}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-200 hover:text-blue-300 transition-all duration-300 transform hover:scale-125 drop-shadow-2xl"
+                          aria-label="X (Twitter)"
+                        >
+                          <FaTwitter size={shouldUseMobileStyles ? 20 : 24} />
+                        </a>
+                      )}
+                      {member.mailid && (
+                        <a
+                          href={`mailto:${member.mailid}`}
+                          className="text-red-400 hover:text-red-300 transition-all duration-300 transform hover:scale-125 drop-shadow-2xl"
+                          aria-label="Email"
+                        >
+                          <FaEnvelope size={shouldUseMobileStyles ? 20 : 24} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Additional info sections - Reduced Size */}
+                  {member.researchInterests && (
+                    <div className="space-y-2 border-t border-red-600/50 pt-3">
+                      <h3
+                        className="text-sm sm:text-base md:text-lg font-semibold text-white"
+                        style={{
+                          textShadow:
+                            "2px 2px 4px rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.7)",
+                        }}
+                      >
+                        Research Interests
+                      </h3>
+                      <p
+                        className="text-gray-200 text-xs sm:text-sm md:text-base leading-relaxed"
+                        style={{
+                          textShadow:
+                            "1px 1px 3px rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.7)",
+                        }}
+                      >
+                        {member.researchInterests}
+                      </p>
+                    </div>
+                  )}
+
+                  {member.publications && (
+                    <div className="space-y-2 border-t border-red-600/50 pt-3">
+                      <h3
+                        className="text-sm sm:text-base md:text-lg font-semibold text-white"
+                        style={{
+                          textShadow:
+                            "2px 2px 4px rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.7)",
+                        }}
+                      >
+                        Publications
+                      </h3>
+                      <ul
+                        className="list-disc list-inside space-y-1 text-gray-200 text-xs sm:text-sm md:text-base leading-relaxed"
+                        style={{
+                          textShadow:
+                            "1px 1px 3px rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.7)",
+                        }}
+                      >
+                        {member.publications.map((pub, index) => (
+                          <li key={index} className="break-words">
+                            {pub}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Details Sections */}
-        <div className="max-w-4xl mx-auto space-y-8 md:space-y-12">
-          {member.description && (
-            <section className="bg-gradient-to-br from-gray-900 to-gray-800 p-6 md:p-8 rounded-xl shadow-2xl border border-red-600">
-              <h2 className="text-2xl md:text-3xl font-bold mb-4 text-red-400 akira-expanded">
-                About
-              </h2>
-              <p className="text-base md:text-lg text-gray-300 leading-relaxed">
-                {member.description}
-              </p>
-            </section>
-          )}
+        {/* Member Carousel - Overlapping the background with reduced margin */}
+        <div className="relative z-20 -mt-8 sm:-mt-12 md:-mt-16">
+          <MemberCarousel currentMemberName={member.name} />
         </div>
       </div>
     </div>

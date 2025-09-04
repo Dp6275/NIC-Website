@@ -93,6 +93,7 @@ const BoardFaculty = () => {
                 <div className="relative">
                   <Card
                     imageSrc={member.imageUrl}
+                    cardImageUrl={member.cardImageUrl}
                     title={member.name}
                     subtext={member.designation}
                     urldeg={member.urldeg}

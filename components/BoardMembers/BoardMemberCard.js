@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 
-const Card = ({ imageSrc, title, subtext, onClick, urldeg, dataSource }) => {
+const Card = ({ imageSrc, cardImageUrl, title, subtext, onClick, urldeg, dataSource }) => {
   const handleFollowClick = (e) => {
     e.stopPropagation(); // Prevent the card onClick from firing
     if (urldeg) {
@@ -18,7 +18,7 @@ const Card = ({ imageSrc, title, subtext, onClick, urldeg, dataSource }) => {
       onClick={handleFollowClick}
     >
       <Image
-        src={imageSrc}
+        src={cardImageUrl || imageSrc}
         alt={title}
         fill
         className="object-cover"

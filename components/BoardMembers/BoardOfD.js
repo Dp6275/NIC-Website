@@ -245,6 +245,7 @@ const BoardOfDirectors = () => {
                         <div className="h-full transform transition-all duration-500 hover:scale-105 hover:rotate-1">
                           <Card
                             imageSrc={member.imageUrl || "/default-image.jpg"}
+                            cardImageUrl={member.cardImageUrl}
                             title={member.name}
                             subtext={member.designation}
                             urldeg={member.urldeg}
@@ -288,6 +289,7 @@ const BoardOfDirectors = () => {
                         <div className="h-full transform transition-all duration-500 hover:scale-105 hover:rotate-1">
                           <Card
                             imageSrc={member.imageUrl || "/default-image.jpg"}
+                            cardImageUrl={member.cardImageUrl}
                             title={member.name}
                             subtext={member.designation}
                             urldeg={member.urldeg}
