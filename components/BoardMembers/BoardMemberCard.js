@@ -8,7 +8,7 @@ const Card = ({ imageSrc, cardImageUrl, title, subtext, onClick, urldeg, dataSou
     e.stopPropagation(); // Prevent the card onClick from firing
     if (urldeg) {
       // Redirect to a profile page using the urldeg
-      window.open(`/${urldeg}`, "_blank");
+      window.open(`/${urldeg}`);
     }
   };
 
@@ -24,6 +24,7 @@ const Card = ({ imageSrc, cardImageUrl, title, subtext, onClick, urldeg, dataSou
         className="object-cover"
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
       />
+      
     </div>
   );
 };

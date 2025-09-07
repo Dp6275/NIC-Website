@@ -5,15 +5,40 @@ import boardMembers from "./board.json";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 /**
- * Shows two carousels:
- * - Board Members (normal)
- * - Joint Members (contains "joint" in urldeg)
- *
- * Always displays 3 cards in viewport (itemsPerView = 3) and scrolls one-by-one.
+ * Mobile-first responsive carousel:
+ * - Mobile: 1 card
+ * - Tablet: 2 cards 
+ * - Desktop: 3 cards
  */
 
 const BoardOfDirectors = () => {
-  const itemsPerView = 3;
+  const [windowWidth, setWindowWidth] = useState(0);
+  const [isMounted, setIsMounted] = useState(false);
+
+  // Get responsive items per view
+  const getItemsPerView = () => {
+    if (!isMounted) return 1; // Default to mobile
+    if (windowWidth < 768) return 1; // Mobile
+    if (windowWidth < 1024) return 2; // Tablet
+    return 3; // Desktop
+  };
+
+  const itemsPerView = getItemsPerView();
+
+  // Handle window resize
+  useEffect(() => {
+    setIsMounted(true);
+    
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth);
+    };
+
+    // Set initial width
+    setWindowWidth(window.innerWidth);
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // split by 'joint' in urldeg
   const normalMembers = boardMembers.filter(
@@ -24,7 +49,7 @@ const BoardOfDirectors = () => {
   );
 
   const Carousel = ({ members, title, direction = "right" }) => {
-    // Always ensure we have at least 3 items for display
+    // Always ensure we have at least required items for display
     const displayMembers = [...members];
     while (displayMembers.length < itemsPerView) {
       displayMembers.push({ placeholder: true, id: `placeholder-${displayMembers.length}` });
@@ -42,14 +67,11 @@ const BoardOfDirectors = () => {
     const innerRef = useRef(null);
     const touchStartX = useRef(null);
 
-    // If not enough items to infinite-scroll, keep the simple behavior
+    // Reset index when itemsPerView changes
     useEffect(() => {
-      if (total > itemsPerView) {
-        // initialize for infinite mode below (handled in render logic)
-      } else {
-        setCurrentIndex(0);
-      }
-    }, [total]);
+      setCurrentIndex(0);
+      setIsAutoScrolling(total > itemsPerView);
+    }, [itemsPerView, total]);
 
     // auto-scroll (one-by-one). Reverse direction for 'left'
     useEffect(() => {
@@ -58,7 +80,7 @@ const BoardOfDirectors = () => {
         setCurrentIndex((prev) => {
           return direction === "left" ? prev - 1 : prev + 1;
         });
-      }, 3000);
+      }, 4000); // Slower on mobile
       return () => clearInterval(interval);
     }, [isAutoScrolling, total, direction]);
 
@@ -88,7 +110,7 @@ const BoardOfDirectors = () => {
         setCurrentIndex(0);
       }
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [total]);
+    }, [total, itemsPerView]);
 
     // Handle transitionend to jump when at clone boundaries
     useEffect(() => {
@@ -114,7 +136,7 @@ const BoardOfDirectors = () => {
       };
       el.addEventListener("transitionend", onTransEnd);
       return () => el.removeEventListener("transitionend", onTransEnd);
-    }, [currentIndex, total]);
+    }, [currentIndex, total, itemsPerView]);
 
     // next / prev scroll one card
     const next = () => {
@@ -172,15 +194,15 @@ const BoardOfDirectors = () => {
     const extendedMembers = isInfinite ? [...leftClones, ...displayMembers, ...rightClones] : displayMembers;
 
     return (
-      <div className="mb-12" aria-roledescription="carousel">
-        <h3 className="akira-expanded text-2xl md:text-3xl font-bold text-center text-white mb-8">
+      <div className="mb-8 md:mb-12" aria-roledescription="carousel">
+        <h3 className="akira-expanded text-xl md:text-2xl lg:text-3xl font-bold text-center text-white mb-6 md:mb-8 px-4">
           {title}
         </h3>
 
         <div
           ref={containerRef}
           tabIndex={0}
-          className="relative flex items-center justify-center cursor-crosshair"
+          className="relative flex items-center justify-center px-4 md:px-6"
           onMouseEnter={() => setIsAutoScrolling(false)}
           onMouseLeave={() => {
             setIsAutoScrolling(total > itemsPerView);
@@ -190,22 +212,21 @@ const BoardOfDirectors = () => {
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
           aria-label={`${title} carousel`}
-          style={{ cursor: 'url("data:image/svg+xml,%3csvg width=\'32\' height=\'32\' xmlns=\'http://www.w3.org/2000/svg\'%3e%3cg fill=\'none\' stroke=\'%23ff0000\' stroke-width=\'2\'%3e%3ccircle cx=\'16\' cy=\'16\' r=\'10\'/%3e%3cpath d=\'M16 6v20M6 16h20\'/%3e%3c/g%3e%3c/svg%3e") 16 16, crosshair' }}
+          style={{ cursor: 'url("data:image/svg+xml,%3csvg width=\'32\' height=\'32\' xmlns=\'http://www.w3.org/2000/svg\'%3e%3cg fill=\'none\' stroke=\'%23000000\' stroke-width=\'2\'%3e%3ccircle cx=\'16\' cy=\'16\' r=\'10\'/%3e%3cpath d=\'M16 6v20M6 16h20\'/%3e%3c/g%3e%3c/svg%3e") 16 16, pointer' }}
         >
-          {/* Left Arrow */}
-          <button
-            onClick={prev}
-            disabled={total <= itemsPerView}
-            aria-label="Previous"
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
+          {/* Left Arrow - Hidden on mobile for cleaner UX */}
+          {total > itemsPerView && (
+            <button
+              onClick={prev}
+              aria-label="Previous"
+              className="absolute left-2 md:left-4 top-1/2 transform -translate-y-1/2 z-20 bg-black/60 hover:bg-black/80 text-white p-2 md:p-3 rounded-full transition-all duration-300 shadow-lg"
+            >
+              <FaChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
+            </button>
+          )}
 
-          {/* Cards Grid / Infinite Strip */}
-          <div className="w-full max-w-6xl px-4 overflow-hidden">
+          {/* Cards Container */}
+          <div className="w-full max-w-sm md:max-w-4xl lg:max-w-6xl overflow-hidden">
             {isInfinite ? (
               <div
                 ref={innerRef}
@@ -217,28 +238,28 @@ const BoardOfDirectors = () => {
                 {extendedMembers.map((member, idx) => (
                   <div
                     key={member.id || `${member.name || "ph"}-${idx}`}
-                    className="relative group flex-shrink-0"
-                    style={{ width: `${100 / itemsPerView}%`, padding: "0 0.75rem" }}
+                    className="relative group flex-shrink-0 px-2 md:px-3"
+                    style={{ width: `${100 / itemsPerView}%` }}
                     onMouseEnter={(e) => {
-                      if (!member.placeholder) {
+                      if (!member.placeholder && windowWidth >= 768) {
                         setHoveredCard({ member, position: { x: e.clientX, y: e.clientY } });
                       }
                     }}
                     onMouseMove={(e) => {
-                      if (!member.placeholder && hoveredCard) {
+                      if (!member.placeholder && hoveredCard && windowWidth >= 768) {
                         setHoveredCard({ member, position: { x: e.clientX, y: e.clientY } });
                       }
                     }}
                     onMouseLeave={() => setHoveredCard(null)}
                   >
-                    <div className="h-96 w-full">
+                    <div className="h-80 md:h-96 w-full">
                       {member.placeholder ? (
-                        <div className="h-full flex items-center justify-center border-2 border-dashed border-red-600/50 rounded-2xl text-red-400/70 bg-black/20 backdrop-blur-sm">
+                        <div className="h-full flex items-center justify-center border-2 border-dashed border-gray-600/30 rounded-2xl text-gray-300/70 bg-black/20 backdrop-blur-sm">
                           <div className="text-center">
-                            <div className="w-16 h-16 mx-auto mb-4 rounded-full border-2 border-dashed border-red-600/50 flex items-center justify-center">
-                              <span className="text-2xl">?</span>
+                            <div className="w-12 h-12 md:w-16 md:h-16 mx-auto mb-4 rounded-full border-2 border-dashed border-gray-600/30 flex items-center justify-center">
+                              <span className="text-lg md:text-2xl">?</span>
                             </div>
-                            <p className="font-semibold">Coming Soon</p>
+                            <p className="font-semibold text-sm md:text-base">Coming Soon</p>
                           </div>
                         </div>
                       ) : (
@@ -258,31 +279,35 @@ const BoardOfDirectors = () => {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-3 gap-6 w-full max-w-6xl px-4">
+              <div className={`grid gap-4 md:gap-6 w-full ${
+                itemsPerView === 1 ? 'grid-cols-1' : 
+                itemsPerView === 2 ? 'grid-cols-2' : 
+                'grid-cols-3'
+              }`}>
                 {visibleCards.map((member, idx) => (
                   <div
                     key={member.id || `${member.name}-${idx}`}
                     className="relative group"
                     onMouseEnter={(e) => {
-                      if (!member.placeholder) {
+                      if (!member.placeholder && windowWidth >= 768) {
                         setHoveredCard({ member, position: { x: e.clientX, y: e.clientY } });
                       }
                     }}
                     onMouseMove={(e) => {
-                      if (!member.placeholder && hoveredCard) {
+                      if (!member.placeholder && hoveredCard && windowWidth >= 768) {
                         setHoveredCard({ member, position: { x: e.clientX, y: e.clientY } });
                       }
                     }}
                     onMouseLeave={() => setHoveredCard(null)}
                   >
-                    <div className="h-96 w-full">
+                    <div className="h-80 md:h-96 w-full">
                       {member.placeholder ? (
-                        <div className="h-full flex items-center justify-center border-2 border-dashed border-red-600/50 rounded-2xl text-red-400/70 bg-black/20 backdrop-blur-sm">
+                        <div className="h-full flex items-center justify-center border-2 border-dashed border-gray-600/30 rounded-2xl text-gray-300/70 bg-black/20 backdrop-blur-sm">
                           <div className="text-center">
-                            <div className="w-16 h-16 mx-auto mb-4 rounded-full border-2 border-dashed border-red-600/50 flex items-center justify-center">
-                              <span className="text-2xl">?</span>
+                            <div className="w-12 h-12 md:w-16 md:h-16 mx-auto mb-4 rounded-full border-2 border-dashed border-gray-600/30 flex items-center justify-center">
+                              <span className="text-lg md:text-2xl">?</span>
                             </div>
-                            <p className="font-semibold">Coming Soon</p>
+                            <p className="font-semibold text-sm md:text-base">Coming Soon</p>
                           </div>
                         </div>
                       ) : (
@@ -304,23 +329,52 @@ const BoardOfDirectors = () => {
             )}
           </div>
 
-          {/* Right Arrow */}
-          <button
-            onClick={next}
-            disabled={total <= itemsPerView}
-            aria-label="Next"
-            className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+          {/* Right Arrow - Hidden on mobile for cleaner UX */}
+          {total > itemsPerView && (
+            <button
+              onClick={next}
+              aria-label="Next"
+              className="absolute right-2 md:right-4 top-1/2 transform -translate-y-1/2 z-20 bg-black/60 hover:bg-black/80 text-white p-2 md:p-3 rounded-full transition-all duration-300 shadow-lg"
+            >
+              <FaChevronRight className="w-4 h-4 md:w-5 md:h-5" />
+            </button>
+          )}
         </div>
 
-       
+        {/* Dots Indicator - Always visible for navigation */}
+        {total > itemsPerView && (
+          <div className="flex justify-center mt-6 md:mt-8 space-x-2">
+            {Array.from({ length: maxIndex + 1 }, (_, i) => {
+              // compute visible start index in original range for active dot
+              let visibleStart = (currentIndex - (isInfinite ? clones : 0)) % total;
+              if (visibleStart < 0) visibleStart += total;
+              visibleStart = Math.min(visibleStart, maxIndex);
+              const isActive = i === visibleStart;
+              return (
+                <button
+                  key={i}
+                  onClick={() => {
+                    // map dot click to correct currentIndex (account for clones)
+                    if (isInfinite) {
+                      setIsTransitionEnabled(true);
+                      setCurrentIndex(clones + i);
+                    } else {
+                      setCurrentIndex(i);
+                    }
+                    setIsAutoScrolling(false);
+                  }}
+                  className={`w-3 h-3 md:w-4 md:h-4 rounded-full transition-all duration-300 transform hover:scale-125 ${
+                    isActive ? "bg-gray-600 shadow-lg shadow-gray-600/30 scale-125" : "bg-gray-500 hover:bg-gray-400"
+                  }`}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
+              );
+            })}
+          </div>
+        )}
 
-        {/* Custom Tooltip */}
-        {hoveredCard && (
+        {/* Custom Tooltip - Only on desktop */}
+        {hoveredCard && windowWidth >= 768 && (
           <div
             className="fixed z-50 pointer-events-none"
             style={{
@@ -328,14 +382,14 @@ const BoardOfDirectors = () => {
               top: hoveredCard.position.y - 60,
             }}
           >
-            <div className="bg-gradient-to-r from-black via-gray-900 to-black text-white px-6 py-4 rounded-2xl shadow-2xl border border-red-600/50 backdrop-blur-sm">
-              <h4 className="font-bold text-lg akira-expanded text-red-400">
+            <div className="bg-gradient-to-r from-black via-gray-900 to-black text-white px-6 py-4 rounded-2xl shadow-2xl border border-gray-600/30 backdrop-blur-sm">
+              <h4 className="font-bold text-lg akira-expanded text-gray-200">
                 {hoveredCard.member.name}
               </h4>
               <p className="text-sm text-gray-300 mt-1">
                 {hoveredCard.member.designation}
               </p>
-              <div className="absolute -bottom-2 left-6 w-4 h-4 bg-black transform rotate-45 border-r border-b border-red-600/50"></div>
+              <div className="absolute -bottom-2 left-6 w-4 h-4 bg-black transform rotate-45 border-r border-b border-gray-600/30"></div>
             </div>
           </div>
         )}
@@ -343,9 +397,24 @@ const BoardOfDirectors = () => {
     );
   };
 
+  // Don't render until mounted to prevent hydration issues
+  if (!isMounted) {
+    return (
+      <div className="container mx-auto px-4 md:px-6 py-8 md:py-10 poppins-regular">
+        <h2 className="akira-expanded text-2xl md:text-4xl lg:text-6xl font-bold text-center text-white mb-12 md:mb-16">
+          MEET <span className="text-[#E70C17]">THE CREW</span>
+        </h2>
+        <div className="animate-pulse space-y-8">
+          <div className="h-80 bg-gray-700 rounded-2xl"></div>
+          <div className="h-80 bg-gray-700 rounded-2xl"></div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="container mx-auto px-6 py-10 poppins-regular">
-      <h2 className="akira-expanded text-3xl md:text-5xl lg:text-6xl font-bold text-center text-white mb-16">
+    <div className="container mx-auto px-4 md:px-6 py-8 md:py-10 poppins-regular">
+      <h2 className="akira-expanded text-2xl md:text-4xl lg:text-6xl font-bold text-center text-white mb-12 md:mb-16">
         MEET <span className="text-[#E70C17]">THE CREW</span>
       </h2>
 
