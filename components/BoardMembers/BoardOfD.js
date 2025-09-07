@@ -71,7 +71,7 @@ const BoardOfDirectors = () => {
     useEffect(() => {
       setCurrentIndex(0);
       setIsAutoScrolling(total > itemsPerView);
-    }, [itemsPerView, total]);
+    }, [total]);
 
     // auto-scroll (one-by-one). Reverse direction for 'left'
     useEffect(() => {
@@ -136,7 +136,7 @@ const BoardOfDirectors = () => {
       };
       el.addEventListener("transitionend", onTransEnd);
       return () => el.removeEventListener("transitionend", onTransEnd);
-    }, [currentIndex, total, itemsPerView]);
+    }, [currentIndex, total]);
 
     // next / prev scroll one card
     const next = () => {
@@ -202,7 +202,7 @@ const BoardOfDirectors = () => {
         <div
           ref={containerRef}
           tabIndex={0}
-          className="relative flex items-center justify-center px-4 md:px-6"
+          className="relative flex items-center justify-center px-2 sm:px-4 md:px-6"
           onMouseEnter={() => setIsAutoScrolling(false)}
           onMouseLeave={() => {
             setIsAutoScrolling(total > itemsPerView);
@@ -226,7 +226,7 @@ const BoardOfDirectors = () => {
           )}
 
           {/* Cards Container */}
-          <div className="w-full max-w-sm md:max-w-4xl lg:max-w-6xl overflow-hidden">
+          <div className="w-full max-w-xs sm:max-w-sm md:max-w-4xl lg:max-w-6xl overflow-hidden">
             {isInfinite ? (
               <div
                 ref={innerRef}
@@ -238,7 +238,7 @@ const BoardOfDirectors = () => {
                 {extendedMembers.map((member, idx) => (
                   <div
                     key={member.id || `${member.name || "ph"}-${idx}`}
-                    className="relative group flex-shrink-0 px-2 md:px-3"
+                    className="relative group flex-shrink-0 px-1 sm:px-2 md:px-3"
                     style={{ width: `${100 / itemsPerView}%` }}
                     onMouseEnter={(e) => {
                       if (!member.placeholder && windowWidth >= 768) {
@@ -252,7 +252,7 @@ const BoardOfDirectors = () => {
                     }}
                     onMouseLeave={() => setHoveredCard(null)}
                   >
-                    <div className="h-80 md:h-96 w-full">
+                    <div className="h-80 md:h-96 w-full flex justify-center">
                       {member.placeholder ? (
                         <div className="h-full flex items-center justify-center border-2 border-dashed border-gray-600/30 rounded-2xl text-gray-300/70 bg-black/20 backdrop-blur-sm">
                           <div className="text-center">
@@ -300,7 +300,7 @@ const BoardOfDirectors = () => {
                     }}
                     onMouseLeave={() => setHoveredCard(null)}
                   >
-                    <div className="h-80 md:h-96 w-full">
+                    <div className="h-80 md:h-96 w-full flex justify-center">
                       {member.placeholder ? (
                         <div className="h-full flex items-center justify-center border-2 border-dashed border-gray-600/30 rounded-2xl text-gray-300/70 bg-black/20 backdrop-blur-sm">
                           <div className="text-center">

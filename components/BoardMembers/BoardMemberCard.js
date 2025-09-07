@@ -14,7 +14,7 @@ const Card = ({ imageSrc, cardImageUrl, title, subtext, onClick, urldeg, dataSou
 
   return (
     <div
-      className="relative w-80 h-96 overflow-hidden cursor-pointer group transition-transform duration-300 hover:scale-105 shadow-lg"
+      className="relative w-72 sm:w-80 h-96 overflow-hidden cursor-pointer group transition-transform duration-300 hover:scale-105 shadow-lg"
       onClick={handleFollowClick}
     >
       <Image

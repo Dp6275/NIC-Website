@@ -129,6 +129,7 @@ export default function DesignationPage() {
     <div
       className="min-h-screen text-white relative overflow-hidden"
       style={{ backgroundColor: "#040305" }}
+      data-designation-page
     >
       {/* Enhanced Background Elements */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -158,37 +159,21 @@ export default function DesignationPage() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-12 relative z-10">
         
         {/* Mobile-First Hero Section */}
-        <div
-          className={`relative mb-8 transition-all duration-1000 delay-300 ${
-            isLoaded ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-          }`}
-        >
+         <div
+           className={`relative mb-0 transition-all duration-1000 delay-300 ${
+             isLoaded ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+           }`}
+         >
           {/* Mobile Layout */}
           {isMobile && (
-            <div className="space-y-6">
-              {/* Profile Image */}
-              <div className="relative w-full max-w-sm mx-auto">
-                <div className="aspect-square rounded-2xl overflow-hidden bg-gray-800 shadow-2xl">
-                  <Image
-                    src={member.detailImageUrl || member.imageUrl || "/default-image.jpg"}
-                    alt={member.name}
-                    width={400}
-                    height={400}
-                    className="w-full h-full object-cover"
-                    onLoad={() => setImageLoaded(true)}
-                    priority
-                  />
-                  {!imageLoaded && (
-                    <div className="absolute inset-0 bg-gray-800 animate-pulse flex items-center justify-center">
-                      <div className="w-16 h-16 border-4 border-red-500 border-t-transparent rounded-full animate-spin"></div>
-                    </div>
-                  )}
-                </div>
-              </div>
-
+            <div className="space-y-6 mt-20">
               {/* Content */}
               <div className="text-center space-y-4">
-                <h1 className="text-2xl sm:text-3xl font-bold akira-expanded leading-tight text-white">
+                <h1 className={`font-bold akira-expanded leading-tight text-white whitespace-nowrap ${
+                  member.name && member.name.length > 13 
+                    ? 'text-xl sm:text-2xl' 
+                    : 'text-2xl sm:text-3xl'
+                }`}>
                   {member.name}
                 </h1>
                 
@@ -197,17 +182,52 @@ export default function DesignationPage() {
                     {member.designation}
                   </span>
                 </div>
+              </div>
+
+              {/* Profile Image */}
+              <div className="relative w-full max-w-sm mx-auto">
+                <div className="aspect-square rounded-2xl overflow-hidden shadow-2xl">
+                  <Image
+                    src={member.cardImageUrl || member.imageUrl || "/default-image.jpg"}
+                    alt={member.name}
+                    width={400}
+                    height={400}
+                    className="w-full h-full object-cover"
+                    onLoad={() => setImageLoaded(true)}
+                    priority
+                  />
+                  {!imageLoaded && (
+                    <div className="absolute inset-0 animate-pulse flex items-center justify-center">
+                      <div className="w-16 h-16 border-4 border-red-500 border-t-transparent rounded-full animate-spin"></div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Additional Content */}
+              <div className="text-center space-y-4">
 
                 {/* Quote/Description */}
                 <div className="max-w-md mx-auto space-y-3">
                   <div className="relative bg-black/40 backdrop-blur-sm rounded-xl p-4 border border-gray-700/50">
-                    <FaQuoteLeft className="text-red-400/80 mb-2" size={16} />
-                    <p className="text-white text-sm leading-relaxed italic">
-                      {member.quote ||
-                        member.description ||
-                        member.bio ||
-                        "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
-                    </p>
+                    <FaQuoteLeft className="text-red-400/80 mb-4" size={16} />
+                    {facultyDetails.some(faculty => faculty.urldeg === member.urldeg) ? (
+                      <div className="text-white text-sm leading-relaxed italic">
+                        <div className="relative">
+                          <div className="max-h-32 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800 pr-2">
+                            {member.description || member.bio || "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
+                          </div>
+                          <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="text-white text-sm leading-relaxed italic">
+                        {member.quote ||
+                          member.description ||
+                          member.bio ||
+                          "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
+                      </p>
+                    )}
                     <FaQuoteRight className="text-red-400/80 mt-2 ml-auto block w-fit" size={16} />
                   </div>
                 </div>
@@ -274,25 +294,30 @@ export default function DesignationPage() {
 
           {/* Tablet & Desktop Layout */}
           {!isMobile && (
-            <div className="relative min-h-[80vh] mb-8">
+            <div className="relative min-h-[80vh] mb-8 mt-12">
               {/* Background Image */}
               <div className="absolute inset-0 overflow-hidden rounded-2xl">
                 <Image
                   src={member.detailImageUrl || member.imageUrl || "/default-image.jpg"}
                   alt={member.name}
-                  width={1200}
-                  height={800}
-                  className="w-full h-full object-cover object-right opacity-80"
+                  width={1920}
+                  height={1080}
+                  className="w-full h-full object-cover object-right"
+                  quality={100}
                   onLoad={() => setImageLoaded(true)}
                   priority
+                  unoptimized={false}
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent" />
               </div>
 
               {/* Content Overlay */}
               <div className="relative z-10 h-full flex items-center min-h-[80vh] p-8 lg:p-12">
                 <div className="max-w-2xl space-y-6">
-                  <h1 className="text-4xl lg:text-6xl font-bold akira-expanded leading-tight text-white">
+                  <h1 className={`font-bold akira-expanded leading-tight text-white whitespace-nowrap ${
+                    member.name && member.name.length > 13 
+                      ? 'text-3xl lg:text-4xl' 
+                      : 'text-4xl lg:text-6xl'
+                  }`}>
                     {member.name}
                   </h1>
 
@@ -304,13 +329,24 @@ export default function DesignationPage() {
 
                   <div className="space-y-4">
                     <div className="relative bg-black/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
-                      <FaQuoteLeft className="text-red-400/80 mb-3" size={20} />
-                      <p className="text-white text-lg leading-relaxed italic font-medium">
-                        {member.quote ||
-                          member.description ||
-                          member.bio ||
-                          "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
-                      </p>
+                      <FaQuoteLeft className="text-red-400/80 mb-4" size={20} />
+                      {facultyDetails.some(faculty => faculty.urldeg === member.urldeg) ? (
+                        <div className="text-white text-lg leading-relaxed italic font-medium">
+                          <div className="relative">
+                            <div className="max-h-40 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800 pr-2">
+                              {member.description || member.bio || "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
+                            </div>
+                            <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="text-white text-lg leading-relaxed italic font-medium">
+                          {member.quote ||
+                            member.description ||
+                            member.bio ||
+                            "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
+                        </p>
+                      )}
                       <FaQuoteRight className="text-red-400/80 mt-3 ml-auto block w-fit" size={20} />
                     </div>
 
@@ -379,12 +415,16 @@ export default function DesignationPage() {
 
         {/* Additional Information Sections */}
         {(member.bio || member.researchInterests || member.publications) && (
-          <div className="grid gap-6 mb-8">
+          <div className="grid gap-2 mb-6 p-2 lg:p-4">
             {member.bio && (
-              <div className="bg-black/30 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
-                <h3 className="text-lg font-semibold text-white mb-3 akira-expanded">
-                  About
-                </h3>
+              <div className="bg-black/30 backdrop-blur-sm rounded-xl p-6 md:mr-32 lg:mr-40 xl:mr-48 border border-gray-700/50">
+                <div className="mb-4">
+                  <div className="inline-block px-4 py-2 bg-red-600/20 rounded-full border border-red-500/30">
+                    <span className="text-red-400 text-lg font-semibold akira-expanded">
+                      About
+                    </span>
+                  </div>
+                </div>
                 <p className="text-gray-300 leading-relaxed">{member.bio}</p>
               </div>
             )}
@@ -421,23 +461,6 @@ export default function DesignationPage() {
           </div>
         )}
 
-        {/* Navigation Buttons */}
-        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition-all duration-300 transform hover:scale-105 shadow-lg"
-          >
-            <FaHome size={16} />
-            Home
-          </Link>
-          <button
-            onClick={() => window.history.back()}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-700 text-white rounded-full hover:bg-gray-600 transition-all duration-300 transform hover:scale-105 shadow-lg"
-          >
-            <FaArrowLeft size={16} />
-            Back
-          </button>
-        </div>
 
         {/* Member Carousel */}
         <div className="relative z-20">
