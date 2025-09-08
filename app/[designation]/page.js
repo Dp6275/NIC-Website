@@ -127,8 +127,7 @@ export default function DesignationPage() {
 
   return (
     <div
-      className="min-h-screen text-white relative overflow-hidden"
-      style={{ backgroundColor: "#040305" }}
+      className="min-h-screen text-white relative bg-black"
       data-designation-page
     >
       {/* Enhanced Background Elements */}
@@ -155,8 +154,24 @@ export default function DesignationPage() {
         />
       </div>
 
+      {/* Desktop Background Image - Full Screen */}
+      {!isMobile && (
+        <div className="fixed inset-0 z-0" style={{ height: "100vh", width: "100vw", maxHeight: "100vh" }}>
+          <Image
+            src={member.detailImageUrl || member.imageUrl || "/default-image.jpg"}
+            alt={member.name}
+            fill
+            className="object-cover object-right"
+            quality={100}
+            onLoad={() => setImageLoaded(true)}
+            priority
+            unoptimized={false}
+          />
+        </div>
+      )}
+
       {/* Main Content Container */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-12 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-0 md:py-0 relative z-10">
         
         {/* Mobile-First Hero Section */}
          <div
@@ -166,7 +181,7 @@ export default function DesignationPage() {
          >
           {/* Mobile Layout */}
           {isMobile && (
-            <div className="space-y-6 mt-20">
+            <div className="space-y-6 pt-32 min-h-screen bg-black">
               {/* Content */}
               <div className="text-center space-y-4">
                 <h1 className={`font-bold akira-expanded leading-tight text-white whitespace-nowrap ${
@@ -177,8 +192,8 @@ export default function DesignationPage() {
                   {member.name}
                 </h1>
                 
-                <div className="inline-block px-4 py-2 bg-red-600/20 rounded-full border border-red-500/30">
-                  <span className="text-red-400 text-sm font-semibold">
+                <div className={`inline-block px-4 py-2 bg-red-600/20 rounded-full border border-red-500/30 ${member.designation.length > 20 ? 'px-3 py-1.5' : ''}`}>
+                  <span className={`text-red-400 font-semibold ${member.designation.length > 20 ? 'text-xs' : 'text-sm'}`}>
                     {member.designation}
                   </span>
                 </div>
@@ -207,30 +222,21 @@ export default function DesignationPage() {
               {/* Additional Content */}
               <div className="text-center space-y-4">
 
-                {/* Quote/Description */}
-                <div className="max-w-md mx-auto space-y-3">
-                  <div className="relative bg-black/40 backdrop-blur-sm rounded-xl p-4 border border-gray-700/50">
-                    <FaQuoteLeft className="text-red-400/80 mb-4" size={16} />
-                    {facultyDetails.some(faculty => faculty.urldeg === member.urldeg) ? (
-                      <div className="text-white text-sm leading-relaxed italic">
-                        <div className="relative">
-                          <div className="max-h-32 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800 pr-2">
-                            {member.description || member.bio || "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
-                          </div>
-                          <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
-                        </div>
-                      </div>
-                    ) : (
+                {/* Quote/Description - Only for BOD members */}
+                {!facultyDetails.some(faculty => faculty.urldeg === member.urldeg) && (
+                  <div className="max-w-md mx-auto space-y-3">
+                    <div className="relative bg-black/40 backdrop-blur-sm rounded-xl p-4 border border-gray-700/50">
+                      <FaQuoteLeft className="text-red-400/80 mb-4" size={16} />
                       <p className="text-white text-sm leading-relaxed italic">
                         {member.quote ||
                           member.description ||
                           member.bio ||
                           "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
                       </p>
-                    )}
-                    <FaQuoteRight className="text-red-400/80 mt-2 ml-auto block w-fit" size={16} />
+                      <FaQuoteRight className="text-red-400/80 mt-2 ml-auto block w-fit" size={16} />
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Social Media Links */}
                 <div className="flex justify-center gap-4 pt-2">
@@ -288,66 +294,84 @@ export default function DesignationPage() {
                     </a>
                   )}
                 </div>
+
+                {/* About Section for Mobile */}
+                <div className="relative bg-black/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50 max-w-md mx-auto mt-6">
+                  <div className="mb-4">
+                    <div className="inline-block px-4 py-2 bg-red-600/20 rounded-full border border-red-500/30">
+                      <span className="text-red-400 text-lg font-semibold akira-expanded">
+                        About
+                      </span>
+                    </div>
+                  </div>
+                  <div className="relative">
+                    <div className="max-h-64 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800 pr-2">
+                      <p className="text-gray-300 leading-relaxed text-sm">
+                        {member.description || member.bio || "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
+                      </p>
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
+                  </div>
+                </div>
               </div>
             </div>
           )}
 
           {/* Tablet & Desktop Layout */}
           {!isMobile && (
-            <div className="relative min-h-[80vh] mb-8 mt-12">
-              {/* Background Image */}
-              <div className="absolute inset-0 overflow-hidden rounded-2xl">
-                <Image
-                  src={member.detailImageUrl || member.imageUrl || "/default-image.jpg"}
-                  alt={member.name}
-                  width={1920}
-                  height={1080}
-                  className="w-full h-full object-cover object-right"
-                  quality={100}
-                  onLoad={() => setImageLoaded(true)}
-                  priority
-                  unoptimized={false}
-                />
-              </div>
-
+            <div className="relative h-screen mb-0 mt-0">
               {/* Content Overlay */}
-              <div className="relative z-10 h-full flex items-center min-h-[80vh] p-8 lg:p-12">
-                <div className="max-w-2xl space-y-6">
-                  <h1 className={`font-bold akira-expanded leading-tight text-white whitespace-nowrap ${
-                    member.name && member.name.length > 13 
-                      ? 'text-3xl lg:text-4xl' 
-                      : 'text-4xl lg:text-6xl'
-                  }`}>
-                    {member.name}
-                  </h1>
+              <div className="relative z-10 h-screen flex items-start justify-start p-8 lg:p-12 pt-24 lg:pt-32 overflow-hidden">
+                <div className="max-w-4xl w-full space-y-6">
+                  <div className="space-y-4">
+                    <h1 className={`font-bold akira-expanded leading-tight text-white whitespace-nowrap ${
+                      member.name && member.name.length > 13 
+                        ? 'text-3xl lg:text-4xl' 
+                        : 'text-4xl lg:text-6xl'
+                    }`}>
+                      {member.name}
+                    </h1>
 
-                  <div className="inline-block px-6 py-3 bg-red-600/20 rounded-full border border-red-500/30">
-                    <span className="text-red-400 text-lg font-semibold">
-                      {member.designation}
-                    </span>
+                    <div className="flex flex-col lg:flex-row lg:items-center gap-4">
+                      <div className={`inline-block px-6 py-3 bg-red-600/20 rounded-full border border-red-500/30 ${member.designation.length > 20 ? 'px-4 py-2' : ''}`}>
+                        <span className={`text-red-400 font-semibold ${member.designation.length > 20 ? 'text-sm' : 'text-lg'}`}>
+                          {member.designation}
+                        </span>
+                      </div>
+                      
+                      {/* Small Quote - Only for BOD members */}
+                      {!facultyDetails.some(faculty => faculty.urldeg === member.urldeg) && (
+                        <div className={`${member.designation.length > 20 ? 'max-w-sm lg:max-w-md' : 'max-w-lg lg:max-w-xl'}`}>
+                          <div className="relative bg-black/40 backdrop-blur-sm rounded-lg p-4 border border-gray-700/50">
+                            <FaQuoteLeft className="text-red-400/60 mb-2" size={12} />
+                            <p className="text-white text-sm leading-relaxed italic">
+                              {member.quote || "A dedicated member of the NextGen Intelligence Club."}
+                            </p>
+                            <FaQuoteRight className="text-red-400/60 mt-1 ml-auto block w-fit" size={12} />
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   <div className="space-y-4">
-                    <div className="relative bg-black/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
-                      <FaQuoteLeft className="text-red-400/80 mb-4" size={20} />
-                      {facultyDetails.some(faculty => faculty.urldeg === member.urldeg) ? (
-                        <div className="text-white text-lg leading-relaxed italic font-medium">
-                          <div className="relative">
-                            <div className="max-h-40 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800 pr-2">
-                              {member.description || member.bio || "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
-                            </div>
-                            <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
-                          </div>
+                    {/* About Section */}
+                    <div className="relative bg-black/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50 max-h-96 overflow-hidden max-w-2xl">
+                      <div className="mb-4">
+                        <div className="inline-block px-4 py-2 bg-red-600/20 rounded-full border border-red-500/30">
+                          <span className="text-red-400 text-lg font-semibold akira-expanded">
+                            About
+                          </span>
                         </div>
-                      ) : (
-                        <p className="text-white text-lg leading-relaxed italic font-medium">
-                          {member.quote ||
-                            member.description ||
-                            member.bio ||
-                            "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
-                        </p>
-                      )}
-                      <FaQuoteRight className="text-red-400/80 mt-3 ml-auto block w-fit" size={20} />
+                      </div>
+                      <div className="relative">
+                        <div className="max-h-64 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800 pr-2">
+                          <p className="text-gray-300 leading-relaxed">
+                            {member.bio || member.description || "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology."}
+                          </p>
+                        </div>
+                        <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
+                      </div>
                     </div>
 
                     {/* Social Media Links */}
@@ -407,28 +431,16 @@ export default function DesignationPage() {
                       )}
                     </div>
                   </div>
+
                 </div>
               </div>
             </div>
           )}
         </div>
 
-        {/* Additional Information Sections */}
-        {(member.bio || member.researchInterests || member.publications) && (
-          <div className="grid gap-2 mb-6 p-2 lg:p-4">
-            {member.bio && (
-              <div className="bg-black/30 backdrop-blur-sm rounded-xl p-6 md:mr-32 lg:mr-40 xl:mr-48 border border-gray-700/50">
-                <div className="mb-4">
-                  <div className="inline-block px-4 py-2 bg-red-600/20 rounded-full border border-red-500/30">
-                    <span className="text-red-400 text-lg font-semibold akira-expanded">
-                      About
-                    </span>
-                  </div>
-                </div>
-                <p className="text-gray-300 leading-relaxed">{member.bio}</p>
-              </div>
-            )}
-
+        {/* Additional Information Sections - Only for mobile */}
+        {((member.researchInterests || member.publications) && isMobile) && (
+          <div className="grid gap-2 mb-0 p-2 lg:p-4">
             {member.researchInterests && (
               <div className="bg-black/30 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
                 <h3 className="text-lg font-semibold text-white mb-3 akira-expanded">
@@ -461,12 +473,48 @@ export default function DesignationPage() {
           </div>
         )}
 
-
-        {/* Member Carousel */}
-        <div className="relative z-20">
-          <MemberCarousel currentMemberName={member.name} />
-        </div>
+        {/* Member Carousel - Regular position for mobile */}
+        {isMobile && (
+          <div className="relative z-20">
+            <MemberCarousel currentMemberName={member.name} />
+          </div>
+        )}
       </div>
+
+      {/* Member Carousel - Collapsible sidebar for desktop only */}
+      {!isMobile && (
+        <div className="fixed top-0 right-0 h-screen z-50 group">
+          {/* Vertical Text Label - Hidden on hover */}
+          <div className="absolute top-1/2 right-0 transform -translate-y-1/2 z-60 group-hover:opacity-0 transition-opacity duration-500">
+            <div className="bg-red-600/90 backdrop-blur-sm px-3 py-8 rounded-l-lg border border-red-500/30 shadow-lg">
+              <div 
+                className="text-white font-bold akira-expanded text-sm tracking-wider"
+                style={{ 
+                  writingMode: 'vertical-rl',
+                  textOrientation: 'mixed'
+                }}
+              >
+                OTHER MEMBER
+              </div>
+            </div>
+          </div>
+          
+          {/* Collapsible Sidebar */}
+          <div 
+            className="fixed top-0 right-0 h-screen w-80 transform translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-in-out overflow-hidden"
+            style={{ 
+              position: 'fixed',
+              top: 0,
+              right: 0,
+              height: '100vh',
+              width: '320px',
+              zIndex: 50
+            }}
+          >
+            <MemberCarousel currentMemberName={member.name} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

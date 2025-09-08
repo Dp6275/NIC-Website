@@ -63,6 +63,7 @@ const BoardOfDirectors = () => {
     const [isAutoScrolling, setIsAutoScrolling] = useState(total > itemsPerView);
     const [hoveredCard, setHoveredCard] = useState(null);
     const [isTransitionEnabled, setIsTransitionEnabled] = useState(true);
+    const [hasFirstSwitch, setHasFirstSwitch] = useState(false);
     const containerRef = useRef(null);
     const innerRef = useRef(null);
     const touchStartX = useRef(null);
@@ -71,17 +72,39 @@ const BoardOfDirectors = () => {
     useEffect(() => {
       setCurrentIndex(0);
       setIsAutoScrolling(total > itemsPerView);
+      setHasFirstSwitch(false); // Reset first switch flag
     }, [total]);
 
     // auto-scroll (one-by-one). Reverse direction for 'left'
     useEffect(() => {
       if (!isAutoScrolling || total <= itemsPerView) return;
-      const interval = setInterval(() => {
-        setCurrentIndex((prev) => {
-          return direction === "left" ? prev - 1 : prev + 1;
-        });
-      }, 4000); // Slower on mobile
-      return () => clearInterval(interval);
+      
+      let timeoutId;
+      let intervalId;
+      
+      const startAutoScroll = () => {
+        // First switch after 10 seconds
+        timeoutId = setTimeout(() => {
+          setCurrentIndex((prev) => {
+            setHasFirstSwitch(true);
+            return direction === "left" ? prev - 1 : prev + 1;
+          });
+          
+          // Then continue with 4-second intervals
+          intervalId = setInterval(() => {
+            setCurrentIndex((prev) => {
+              return direction === "left" ? prev - 1 : prev + 1;
+            });
+          }, 4000);
+        }, 10000); // 10 seconds for first switch
+      };
+      
+      startAutoScroll();
+      
+      return () => {
+        if (timeoutId) clearTimeout(timeoutId);
+        if (intervalId) clearInterval(intervalId);
+      };
     }, [isAutoScrolling, total, direction]);
 
     // keyboard accessibility
@@ -238,7 +261,7 @@ const BoardOfDirectors = () => {
                 {extendedMembers.map((member, idx) => (
                   <div
                     key={member.id || `${member.name || "ph"}-${idx}`}
-                    className="relative group flex-shrink-0 px-1 sm:px-2 md:px-3"
+                    className="relative group flex-shrink-0 px-1 sm:px-2 md:px-3 flex flex-col items-center"
                     style={{ width: `${100 / itemsPerView}%` }}
                     onMouseEnter={(e) => {
                       if (!member.placeholder && windowWidth >= 768) {
@@ -275,6 +298,12 @@ const BoardOfDirectors = () => {
                         </div>
                       )}
                     </div>
+                    {/* Name below the card */}
+                    {!member.placeholder && (
+                      <div className="-mt-10 text-center relative z-10">
+                        <h3 className="text-white akira-expanded text-lg group-hover:scale-105 group-hover:rotate-1 group-hover:translate-y-2 transition-transform duration-300">{member.name}</h3>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -383,11 +412,8 @@ const BoardOfDirectors = () => {
             }}
           >
             <div className="bg-gradient-to-r from-black via-gray-900 to-black text-white px-6 py-4 rounded-2xl shadow-2xl border border-gray-600/30 backdrop-blur-sm">
-              <h4 className="font-bold text-lg akira-expanded text-gray-200">
-                {hoveredCard.member.name}
-              </h4>
-              <p className="text-sm text-gray-300 mt-1">
-                {hoveredCard.member.designation}
+              <p className="text-sm text-gray-300 font-medium">
+                Click for more details
               </p>
               <div className="absolute -bottom-2 left-6 w-4 h-4 bg-black transform rotate-45 border-r border-b border-gray-600/30"></div>
             </div>

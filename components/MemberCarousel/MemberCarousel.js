@@ -161,30 +161,30 @@ const MemberCarousel = ({ currentMemberName }) => {
           <div className="relative overflow-hidden h-96">
             <div
               ref={carouselRef}
-              className="transition-transform duration-500 ease-in-out"
+              className="transition-transform duration-500 ease-in-out pt-2"
               style={{
-                transform: `translateY(-${currentIndex * 128}px)`, // 128px = h-32
+                transform: `translateY(-${currentIndex * 160}px)`, // 160px = h-40 (bigger cards)
               }}
               onTransitionEnd={handleTransitionEnd}
             >
               {allMembers.map((member, index) => (
                 <div
                   key={`${member.name}-${index}`}
-                  className="h-32 mb-3 transition-all duration-300"
+                  className="h-40 mb-3 transition-all duration-300"
                 >
                   <Link href={`/${member.urldeg}`} className="block group">
-                    <div className="relative h-28 w-20 mx-auto rounded-xl overflow-hidden border-2 border-transparent group-hover:border-red-400 transition-all duration-300 group-hover:scale-105">
+                    <div className="relative h-36 w-28 mx-auto rounded-xl overflow-hidden transition-all duration-300 group-hover:scale-105">
                       {/* Member Image */}
                       <Image
                         src={member.imageUrl}
                         alt={member.name}
                         fill
                         className="object-cover transition-all duration-300 group-hover:scale-110"
-                        sizes="80px"
+                        sizes="112px"
                       />
 
-                      {/* Gradient Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      {/* Better Bottom Dark Tint Effect */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                       {/* Hover Content */}
                       <div className="absolute bottom-0 left-0 right-0 p-2 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
@@ -195,20 +195,6 @@ const MemberCarousel = ({ currentMemberName }) => {
                           {member.designation}
                         </p>
                       </div>
-
-                      {/* Glow Effect */}
-                      <div className="absolute inset-0 rounded-xl bg-red-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm"></div>
-                    </div>
-
-                    {/* Name below image (always visible) - Full name with truncation */}
-                    <div className="text-center mt-1">
-                      <p
-                        className="text-white text-xs font-medium px-1 group-hover:text-red-400 transition-colors duration-300"
-                        title={member.name} // Tooltip shows full name
-                      >
-                        {truncateText(member.name, 12)}{" "}
-                        {/* Truncate to 12 characters */}
-                      </p>
                     </div>
                   </Link>
                 </div>
