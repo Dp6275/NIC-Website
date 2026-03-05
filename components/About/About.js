@@ -84,9 +84,10 @@ export default function About() {
         <div className="container px-4 md:px-6 lg:mx-auto">
           <div className="space-y-4 fade-in-initial" ref={(el) => elementsRef.current.push(el)}>
             <div className="space-y-2">
-              <h2 className="akira-expanded text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl py-2">
+              <h2 className="akira-expanded text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl py-2 mb-4">
                 ABOUT THE <span className="text-[#E70C17]">DEPARTMENT</span>
               </h2>
+              <div className="w-32 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent mx-auto mb-6"></div>
               <p className=" mx-auto text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed text-white">
                 Our department stands out as a hub of innovation and excellence, offering a unique blend of expertise across areas such as <span className="text-[#E70C17]">Artificial Intelligence</span> and <span className="text-[#E70C17]">Machine Learning</span> (AIML), <span className="text-[#E70C17]">Big Data Analytics</span> (BDA), Computer Science and <span className="text-[#E70C17]">Business Systems</span> (CSBS) and <span className="text-[#E70C17]">Cyber Security</span>. Under the visionary leadership of our Head of Department, Dr. P. Chitra, who oversees the CSE E-Tech department, we are uniquely positioned to address the evolving challenges of the digital age. Dr. Chitra&apos;s leadership, combined with the extensive experience of our faculty, fosters a collaborative environment where pioneering research and advanced learning thrive. This unique combination of diverse expertise, innovative research, and a commitment to excellence ensures that our department not only keeps pace with technological advancements but also sets new benchmarks in the academic and research community. The impactful contributions of our faculty and students are regularly showcased at prestigious national and international conferences, further cementing our department&apos;s reputation as a leader in these dynamic fields.
               </p>

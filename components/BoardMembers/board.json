@@ -159,26 +159,7 @@
     "x": "",
     "quote": "Every voice matters, every story counts"
   },
-  {
-    "name": "Sabareeswar B",
-    "urldeg": "head-logistics",
-    "designation": "Head of Logistics",
-    "imageUrl": "/new/SABARI.png",
-    "cardImageUrl": "/new/SABARI.png",
-    "detailImageUrl": "/details/sabari.png",
-    "regno": "RA2311026040016",
-    "phone": "9840583113",
-    "srmemail": "kt2960@srmist.edu.in",
-    "year": "III",
-    "classsec": "AIML A",
-    "bio": "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology.",
-    "instagram": "",
-    "github": "",
-    "linkedin": "",
-    "mailid": "sabareeswar@gmail.com",
-    "x": "",
-    "quote": "Logistics is the backbone of every successful operation."
-  },
+  
   {
     "name": "ATHITHYA S A",
     "urldeg": "joint-secretary",
@@ -297,7 +278,7 @@
     "linkedin": "https://www.linkedin.com/in/j-princeton-vishal-5b1322290",
     "mailid": "PrincetonVishal@gmail.com",
     "x": "https://x.com/VishalPrin13411",
-    "quote": "எண்ணம் போல் வழக்கை எண்ணம் போல் தான் வழக்கை!"
+    "quote": "You either die a hero or live long enough to see yourself become the villain"
   },
   {
     "name": "Neethu Jimmy Joy",
@@ -338,25 +319,5 @@
     "mailid": "krishithtp@gmail.com",
     "x": "",
     "quote": "Master your craft. Own your place."
-  },
-  {
-    "name": "Jayachandhran",
-    "urldeg": "joint-head-logistics",
-    "designation": "Joint Head of Logistics",
-    "imageUrl": "/new/JAI.png",
-    "cardImageUrl": "/new/JAI.png",
-    "detailImageUrl": "/details/jai.png",
-    "regno": "RA2311026040016",
-    "phone": "9840583113",
-    "srmemail": "kt2960@srmist.edu.in",
-    "year": "III",
-    "classsec": "AIML A",
-    "bio": "A dedicated member of the NextGen Intelligence Club, contributing to innovation and excellence in technology.",
-    "instagram": "",
-    "github": "",
-    "linkedin": "",
-    "mailid": "jayachandhran@gmail.com",
-    "x": "",
-    "quote": "Efficiency in logistics is the key to success."
   }
 ]

@@ -21,9 +21,10 @@ export default function Workshops() {
       <div className="container">
         {/* Title for the entire Technical Events section */}
         <div className="mt-16 text-center">
-          <h2 className="text-3xl font-bold sm:text-4xl md:text-5xl mb-12 akira-expanded">
+          <h2 className="text-3xl font-bold sm:text-4xl md:text-5xl mb-4 akira-expanded">
             TECHNICAL EVENTS
           </h2>
+          <div className="w-32 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent mx-auto mb-12"></div>
         </div>
 
         {/* First Row: Display 3 cards with flip effect */}

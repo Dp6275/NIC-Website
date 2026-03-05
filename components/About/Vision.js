@@ -19,7 +19,8 @@ export default function Vision() {
               <div className="flex items-center justify-center w-16 h-16 rounded-full bg-red-600 text-white mb-6 mx-auto">
                 <Eye className="w-8 h-8" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4 text-center akira-expanded">Our <span className='text-[#E70C17]'>Vision</span></h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2 text-center akira-expanded">Our <span className='text-[#E70C17]'>Vision</span></h3>
+              <div className="w-24 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent mx-auto mb-4"></div>
               <p className="text-black mb-4 text-center poppins-regular">
                 Our vision is to spearhead the exploration and application of artificial intelligence, driving innovation and setting new standards for excellence. We aim to foster a collaborative environment where creativity and technology intersect to address real-world challenges. Our primary goal is to equip students and professionals with the skills and knowledge necessary to excel in the rapidly evolving technological landscape, emphasizing continuous learning and ethical responsibility.
                 At NIC, we work to create a thriving community where ideas grow and innovation thrives. By nurturing talent and fostering a spirit of inquiry, we empower our members to confidently face the challenges of tomorrow with integrity and resilience. Join us in crafting a future defined by bold achievements and transformative impact.
@@ -36,7 +37,8 @@ export default function Vision() {
               <div className="flex items-center justify-center w-16 h-16 rounded-full bg-black text-white mb-6 mx-auto">
                 <Target className="w-8 h-8" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-center akira-expanded text-white">Our <span className='text-black'>Mission</span></h3>
+              <h3 className="text-2xl font-bold mb-2 text-center akira-expanded text-white">Our <span className='text-black'>Mission</span></h3>
+              <div className="w-24 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent mx-auto mb-4"></div>
               <p className="mb-4 text-indigo-100 text-center poppins-regular">
                 Our mission is to cultivate a vibrant community of passionate learners and innovators committed to advancing the frontiers of artificial intelligence. We are dedicated to creating an environment where collaboration, cutting-edge research, and practical expertise converge to unlock AI&apos;s full potential.
               

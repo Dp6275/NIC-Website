@@ -5,6 +5,7 @@ import BoardOfD from "@/components/BoardMembers/BoardOfD";
 import Footer from "@/components/Footer/Footer";
 import Gallery from "@/components/Gallery/Gallery";
 import HomePage from "@/components/HomePage/HomePage";
+
 import Navbar from "@/components/Navbar/Navbar";
 
 export const metadata = {
@@ -57,7 +58,9 @@ export default function Home() {
           <Vision />
         </div>
 
-        <div id="team">
+     
+
+        <div id="board">
           <BoardMembers />
           <BoardOfD />
         </div>

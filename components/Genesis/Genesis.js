@@ -11,9 +11,10 @@ function Genesis() {
     <div className="genesis-page text-white relative px-2 md:px-8 lg:px-28">
       {/* 2024-25 Title */}
       <div className="text-center mt-8 mb-16">
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold akira-expanded">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold akira-expanded mb-4">
           2024-25
         </h1>
+        <div className="w-32 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent mx-auto"></div>
       </div>
       
       <Workshops />

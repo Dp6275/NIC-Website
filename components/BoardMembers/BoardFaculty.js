@@ -73,9 +73,10 @@ const BoardFaculty = () => {
 
   return (
     <div className="container mx-auto px-6 py-6 h-full flex flex-col items-center justify-center space-y-10 poppins-regular lg:pt-24">
-      <h2 className="akira-expanded text-3xl md:text-5xl lg:text-5xl font-bold text-center text-white mb-6">
+      <h2 className="akira-expanded text-3xl md:text-5xl lg:text-5xl font-bold text-center text-white -mb-4">
         THE <span className="text-[#E70C17]">MASTERMINDS</span>
       </h2>
+      <div className="w-32 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent mx-auto"></div>
       {/* Desktop: 3 cards in a row, Mobile: Carousel */}
       <div className="relative w-full max-w-6xl mx-auto">
         {isMobile ? (
@@ -127,7 +128,7 @@ const BoardFaculty = () => {
                   )}
                 </div>
                 {/* Name below the card */}
-                <div className="-mt-10 text-center relative z-10">
+                <div className="mt-4 text-center relative z-10">
                   <h3 className="text-white akira-expanded text-lg group-hover:scale-105 group-hover:rotate-1 transition-transform duration-300">{member.name}</h3>
                 </div>
               </div>

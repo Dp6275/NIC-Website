@@ -56,9 +56,10 @@ const Gallery = () => {
 
   return (
     <div className="container mx-auto px-5 py-2 lg:px-32 lg:pt-28 mb-12">
-      <h2 className="akira-expanded text-3xl md:text-5xl lg:text-5xl font-bold text-center text-white mb-12">
+      <h2 className="akira-expanded text-3xl md:text-5xl lg:text-5xl font-bold text-center text-white mb-4">
         VISUAL <span className="text-[#E70C17]">ARCHIVE</span>
       </h2>
+      <div className="w-32 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent mx-auto mb-12"></div>
 
       <div className="relative overflow-hidden">
         {/* Carousel */}

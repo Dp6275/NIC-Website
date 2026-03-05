@@ -1,0 +1,294 @@
+{
+  "technical": [
+    {
+      "title": "QUIZ BIT",
+      "description": "Technical Event",
+      "image": "/genesis25/quiz.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "26th September 2025",
+      "facultyCoordinators": "Dr. Neelam Kumar",
+      "studentCoordinators": [
+        {
+          "name": "Mr. Dinesh P",
+          "phone": "6369758400"
+        },
+        {
+          "name": "Mr. Ramswaroop Patel",
+          "phone": "9080076065"
+        }
+      ],
+      "backDetails": "This event challenges participants with thought-provoking questions testing their knowledge across technology and engineering domains.",
+      "information": "Venue: SRM Institute of Science and Technology, Vadapalani Campus, Chennai",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSeZ_8HNOlZFkNgGd4gyHi1kIorO05qMp-qWmLFxPsZ4BlYY5A/viewform"
+    },
+    {
+      "title": "PAPER PRESENTATION",
+      "description": "Technical Event",
+      "image": "/genesis25/paper.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "25th September 2025",
+      "facultyCoordinators": "Dr. Ulagammai",
+      "studentCoordinators": [
+        {
+          "name": "Mr. Mohana Krishnan .B",
+          "phone": "9445759871"
+        },
+        {
+          "name": "Mr. Lenny Dany Derek D",
+          "phone": "9043556745"
+        }
+      ],
+      "backDetails": "This competition invites participants to present their research, projects, or case studies on topics in technology and all branches of engineering.",
+      "information": "Deadline: 24th Night 10 pm. Topics: AI, ML, Data Science, Emerging Technologies",
+      "registerLink": "https://docs.google.com/forms/d/1rrAVC_T_WirFclhl8gERurHMj19Eplm0Sbb1KulsKLY/viewform?edit_requested=true"
+    },
+    {
+      "title": "SPIN WEB",
+      "description": "Technical Event",
+      "image": "/genesis25/spin.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "26th September 2025",
+      "facultyCoordinators": "Dr. Jessy",
+      "studentCoordinators": [
+        {
+          "name": "Mr. Eswaramuthu M",
+          "phone": "8073980209"
+        },
+        {
+          "name": "Mr. Mahipal",
+          "phone": "9566002892"
+        }
+      ],
+      "backDetails": "A team of three for designing and developing a website or an application using UI/UX and frameworks.",
+      "information": "Team of 3 members. UI/UX and frameworks required.",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSfeaSnfj877rDMhF8PINalGbko3ZNP0Dx1pMzpREnJcCFKSWQ/viewform"
+    },
+    {
+      "title": "HACK ARENA",
+      "description": "Technical Event",
+      "image": "/genesis25/hack.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "25th September 2025",
+      "facultyCoordinators": "Dr. Bharathi. N",
+      "studentCoordinators": [
+        {
+          "name": "Mr. Ansh Didwania",
+          "phone": "9073930300"
+        },
+        {
+          "name": "Ms. Mirulaa Srithar",
+          "phone": "7094166084"
+        }
+      ],
+      "backDetails": "This contest puts participants' coding abilities to the test through problem-solving and algorithmic challenges.",
+      "information": "Individual coding competition. Algorithmic challenges and problem-solving.",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLScdzEDHjqF-sgbofVeW6qfgNU9vI1YZ3kwhDXIIvPq9euukKQ/viewform"
+    },
+    {
+      "title": "ASK GPT",
+      "description": "Technical Event",
+      "image": "/genesis25/ask.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "25th September 2025",
+      "facultyCoordinators": "Mrs. Deepa",
+      "studentCoordinators": [
+        {
+          "name": "Mr. Aathitya A",
+          "phone": "9940348064"
+        },
+        {
+          "name": "Mr. Sam joshua P",
+          "phone": "7010355820"
+        }
+      ],
+      "backDetails": "This interactive event lets participants engage with AI to solve queries, explore ideas, and test their prompt engineering skills.",
+      "information": "Individual competition. Test your prompt engineering skills with AI.",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLScpeD5QstybzGOA4N_0D3dg_ItgEmB4FGuNN3neme8ud1z-tg/viewform"
+    }
+  ],
+  "nonTechnical": [
+    {
+      "title": "WORD WAR",
+      "description": "Non-Technical Event",
+      "image": "/genesis25/word.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "26th September 2025",
+      "facultyCoordinators": "Dr. Vishnupriya",
+      "studentCoordinators": [
+        {
+          "name": "Ms. Siddhi",
+          "phone": "9940656737"
+        },
+        {
+          "name": "Mr. Sumit Kumar Panja",
+          "phone": "7980775840"
+        }
+      ],
+      "backDetails": "Word War is a debate event that tests wit, logic, and eloquence through thought-provoking arguments and competitive dialogue.",
+      "information": "Debate competition. Tests wit, logic, and eloquence.",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSfjNu8pU834Wl_8gCSNhk6E0uXaA8juLmmrlVgZ7BFFbn0D5g/viewform"
+    },
+    {
+      "title": "HANGMAN",
+      "description": "Non-Technical Event",
+      "image": "/genesis25/hang.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "26th September 2025",
+      "facultyCoordinators": "Dr. Therasa Cenate",
+      "studentCoordinators": [
+        {
+          "name": "Mr. Sai Harshith",
+          "phone": "7418022524"
+        },
+        {
+          "name": "Ms. P. Tritiksha Balaaji",
+          "phone": "9361278600"
+        }
+      ],
+      "backDetails": "A word-guessing challenge where players attempt to identify hidden words within limited chances.",
+      "information": "Individual competition. Word-guessing with limited chances.",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSfZp0C1FLrOT5vajwQhtTVSXEEPkwfBPbMcVnwXKSbSKqD_Lw/viewform"
+    },
+    {
+      "title": "TREASURE HUNT",
+      "description": "Non-Technical Event",
+      "image": "/genesis25/treasure.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "25th September 2025",
+      "facultyCoordinators": "Ms. Nivitha",
+      "studentCoordinators": [
+        {
+          "name": "Mr. Vishal Maheshwaran",
+          "phone": "9176603424"
+        },
+        {
+          "name": "Mr. Parvesh",
+          "phone": "8148500939"
+        }
+      ],
+      "backDetails": "An adventurous event where participants follow clues and solve puzzles to reach the final treasure.",
+      "information": "Team competition. Follow clues and solve puzzles.",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSf38wnYsxJY86Gh3zKZEO913P8ehlJ2AzLLE-i6MhZ0xilpOA/viewform"
+    },
+    {
+      "title": "CLICKFEST",
+      "description": "Non-Technical Event",
+      "image": "/genesis25/click.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "26th September 2025",
+      "facultyCoordinators": "Dr. Mahesh",
+      "studentCoordinators": [
+        {
+          "name": "Mr. Siddiq Arya",
+          "phone": "9488408401"
+        },
+        {
+          "name": "Mr. Sai Shrikar",
+          "phone": "8637646566"
+        }
+      ],
+      "backDetails": "A creative photography event where participants capture moments through exciting themes and challenges, showcasing their vision and storytelling skills through the lens.",
+      "information": "Photography competition. Creative themes and challenges.",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSfNVNqEeQwrvp2vFXm2NqOrjVMulxmR6FZZ1M0wWdUt8WAhtQ/viewform"
+    },
+    {
+      "title": "CONNECT IT",
+      "description": "Non-Technical Event",
+      "image": "/genesis25/connect.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "25th September 2025",
+      "facultyCoordinators": "Ms. Sowmiya",
+      "studentCoordinators": [
+        {
+          "name": "Ms. Joshika",
+          "phone": "8884489222"
+        },
+        {
+          "name": "Mr. Sai Sunder",
+          "phone": "6381483384"
+        }
+      ],
+      "backDetails": "A quiz-style game where players identify links between clues, pictures, or words.",
+      "information": "Individual competition. Identify links between clues, pictures, or words.",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSexy7G_VVtl1C2pi5Ft5HCkeD-Eeq_mQE8J48icnZLkOZx_JQ/viewform"
+    }
+  ],
+  "gaming": [
+    {
+      "title": "VALORANT",
+      "description": "Gaming Event",
+      "image": "/genesis25/valo.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "25th September 2025",
+      "facultyCoordinators": "Mr. Rajavel",
+      "studentCoordinators": [
+        {
+          "name": "Mr. Vivin K S",
+          "phone": "9345298959"
+        },
+        {
+          "name": "Mr. Harish Dharrsan S S",
+          "phone": "8610264854"
+        }
+      ],
+      "backDetails": "Master tactics and sharp shooting in this thrilling tactical shooter. Outwit and outgun your opponents to claim victory!",
+      "information": "Teams of 5 players. Single elimination tournament.",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSd3HO2q2uWeqI3aDdM4JhgodyKp1plXUlnC5HjHepGxRgwkNg/viewform"
+    },
+    {
+      "title": "BGMI",
+      "description": "Gaming Event",
+      "image": "/genesis25/bgmi.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "26th September 2025",
+      "facultyCoordinators": "Dr. Sridhar. S",
+      "studentCoordinators": [
+        {
+          "name": "Mr. D.D.MOHEETH KUMAR",
+          "phone": "7845591717"
+        },
+        {
+          "name": "Mr. Shrinikethan Senthilnathan",
+          "phone": "7358109509"
+        }
+      ],
+      "backDetails": "Fight to be the last one standing in this high-octane survival game. Team up and conquer the battlefield!",
+      "information": "Teams of 4 players. Battle royale competition.",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLSdWTldUPP7CXuyg_JFAiKwBP72XL_u64UtsTL-hkL_qJTnCXQ/viewform"
+    },
+    {
+      "title": "FREE FIRE",
+      "description": "Gaming Event",
+      "image": "/genesis25/free.png",
+      "detailsText": "Details",
+      "registerText": "Register",
+      "timings": "26th September 2025",
+      "facultyCoordinators": "Dr. Dhiyanesh",
+      "studentCoordinators": [
+        {
+          "name": "Mr. Vivek Nair",
+          "phone": "8848480436"
+        },
+        {
+          "name": "Mr. Syed shehroz. S",
+          "phone": "7010971593"
+        }
+      ],
+      "backDetails": "Fight to be the last one standing in this high-octane survival game. Team up and conquer the battlefield!",
+      "information": "Teams of 4 players. Fast-paced battle royale.",
+      "registerLink": "https://docs.google.com/forms/d/e/1FAIpQLScKzfujlac7B82q-9VmzcdQ3k3RRKBMFQMhojxhxI-zJR32Eg/viewform"
+    }
+  ]
+}

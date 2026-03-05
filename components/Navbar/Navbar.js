@@ -49,7 +49,7 @@ const Navbar = ({ isMainPage }) => {
   const NavItem = ({ href, to, children }) => {
     const hoverClass = isScrolled ? 'hover-black' : 'hover-white';
 
-    if (href === '/events') {
+    if (href === '/events' || href === '/genesis' || href === '/hackforge') {
       return (
         <Link href={href} className={`nav-link ${hoverClass}`} onClick={() => setIsOpen(false)}>
           {children}
@@ -102,8 +102,17 @@ const Navbar = ({ isMainPage }) => {
             <div className="flex items-center space-x-2 akira-expanded text-sm">
               <NavItem href="/" to="home">HOME</NavItem>
               <NavItem href="/" to="about">ABOUT</NavItem>
-              <NavItem href="/events">EVENTS</NavItem>
-              <NavItem href="/" to="team">THE CREW</NavItem>
+              <NavItem href="/hackforge">
+                <Image
+                  src="/logos/hackforge.png"
+                  alt="HackForge"
+                  width={110}
+                  height={40}
+                  className="object-contain"
+                />
+              </NavItem>
+              <NavItem href="/genesis">EVENTS</NavItem>
+              <NavItem href="/" to="board">THE CREW</NavItem>
               <NavItem href="/" to="gallery">GALLERY</NavItem>
             </div>
           </div>
@@ -160,8 +169,17 @@ const Navbar = ({ isMainPage }) => {
         <div className="flex flex-col items-center p-4 space-y-4 text-white">
           <NavItem href="/" to="home">HOME</NavItem>
           <NavItem href="/" to="about">ABOUT</NavItem>
-          <NavItem href="/events">EVENTS</NavItem>
-          <NavItem href="/" to="team">THE TEAM</NavItem>
+          <NavItem href="/hackforge">
+            <Image
+              src="/logos/hackforge.png"
+              alt="HackForge"
+              width={110}
+              height={40}
+              className="object-contain"
+            />
+          </NavItem>
+          <NavItem href="/genesis">EVENTS</NavItem>
+          <NavItem href="/" to="board">THE TEAM</NavItem>
           <NavItem href="/" to="gallery">GALLERY</NavItem>
         </div>
       </div>
